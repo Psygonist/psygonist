@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <title>Je overzicht – Psygonist</title>
-<meta name="description" content="Kijk terug op je check-ins: wat terugkeert in slaap, drukte en gevoelens.">
+<meta name="description" content="Bekijk je eerdere check-ins, je slaap, je belasting en de signalen die je opmerkte.">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/karla-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,12 +28,13 @@
   </div>
 </header>
 <main id="main">
-  <div class="wrap page">
-    <div class="page-head">
-      <p class="kicker">Terugkijken</p>
+  <div class="ov">
+    <p class="kicker">Jouw gegevens</p>
+    <div class="ov-head">
       <h1>Je overzicht</h1>
-      <p>Alles wat je hebt ingevuld, op één plek. Het blijft op dit apparaat staan en jij bepaalt wat je ermee doet.</p>
+      <a class="btn btn-primary btn-md" href="check-in.html">Nieuwe check-in</a>
     </div>
+    <p class="ov-lead">Alles wat je hier ziet, hoort bij deze browser. Er is geen account en niemand anders kan deze antwoorden openen.</p>
     <div id="overzicht" style="margin-top:2.5rem">
       <noscript><p class="muted">Voor het overzicht is JavaScript nodig.</p></noscript>
       <p class="muted">Even laden…</p>

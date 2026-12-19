@@ -43,8 +43,8 @@
   function render() {
     entries = S.entries();
     if (!entries.length) {
-      root.innerHTML = '<div class="empty-state"><p>Er is hier nog niets te zien. Zodra je een check-in hebt ingevuld, verschijnt hij in je overzicht, ' +
-        'alleen op dit apparaat.</p><a class="btn btn-primary" href="check-in.html">Start je check-in <span class="arrow">→</span></a></div>';
+      root.innerHTML = '<div class="empty-card"><h2>Nog geen check-ins</h2><p>Zodra je je eerste check-in hebt afgerond, verschijnt hier je slaap, ' +
+        'je belasting en de signalen die je opmerkte.</p><a class="btn btn-primary btn-md" href="check-in.html">Start je eerste check-in</a></div>';
       return;
     }
     var days = {};
