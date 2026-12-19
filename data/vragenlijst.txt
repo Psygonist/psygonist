@@ -94,13 +94,9 @@ Door op **Accepteren** te drukken, laat je weten dat je dit hebt gelezen en dat 
 >>> Accepteren
 
 
-/* !InstructionAtStart
-De volgende vraag is eenmalig.
-Klik op de knop Verder. 
-
-
-!QuestionAtStart
+/* !QuestionAtStart
 Geboortejaar
+De volgende vraag is eenmalig.
 Wat is je geboortejaar?
 
 
@@ -121,13 +117,13 @@ Heb je het gevoel dat je vooruitgaat?
 
 !QuestionAtResponse:1
 Slaapduur
-Goedemorgen! Hoeveel uur heb je ongeveer geslapen?
+Hoeveel uur heb je vannacht ongeveer geslapen?
 0 --- 16
 
 
 !QuestionAtResponse:2
 Middagslaap
-Goedemiddag! Heb je een powernap gedaan?
+Heb je een powernap gedaan of ga je dit nog doen?
 >>> Ja
 >>> Nee
 
@@ -190,7 +186,7 @@ Niet --- Heel erg
 
 !Question
 Meelevend
-Ik heb nog genoeg oog voor de mensen in mijn gezin of huis.
+Ik heb nog genoeg oog voor de mensen waarmee ik in direct contact sta (thuis).
 1 --- 7
 Niet --- Heel erg
 
@@ -423,7 +419,7 @@ Wat deed dit met jou en met de ander, en waar liep het uiteindelijk op uit? Soms
 TeDrukkeOmgeving
 Ik zat in een omgeving die te druk voor me was.
 >>> Ja
->>> Nee --> Overinclusief
+>>> Nee --> Grensvervaging (verbreed denken)
 
 
 !Question
@@ -470,14 +466,14 @@ Wat deed dit met jou en met de ander, en waar liep het uiteindelijk op uit? Soms
 
 
 !Question
-Overinclusief
+Grensvervaging (verbreed denken)
 Mijn denken werd te wijd. Dingen liepen in elkaar over en ik zag niet meer goed waar iets ophoudt, bij mij of bij een ander.
 >>> Ja
 >>> Nee --> MeegaanInFlow
 
 
 !Question
-WanneerOverinclusief
+WanneerGrensvervaging
 Wanneer merkte je dit?
 >>> Meteen
 >>> Erna
@@ -485,12 +481,12 @@ Wanneer merkte je dit?
 
 
 !Question
-Overinclusief-Open
+Grensvervaging-Open
 Wat liep in elkaar over, of ging voorbij een grens?
 
 
 !Question
-OverinclusiefGevoel
+GrensvervagingGevoel
 Wat voelde je hierbij? Soms voelt dit als: een pijn die je wegdrukt.
 >>> Bang
 >>> Afkeer
@@ -510,12 +506,12 @@ Wat voelde je hierbij? Soms voelt dit als: een pijn die je wegdrukt.
 
 
 !Question
-OverinclusiefOnvervuldeBehoefte
+GrensvervagingOnvervuldeBehoefte
 Wat had je op dat moment nodig?
 
 
 !Question
-OverinclusiefGevoelImpact
+GrensvervagingGevoelImpact
 Wat deed dit met jou en met de ander, en waar liep het uiteindelijk op uit? Soms merk je dat pas later.
 
 

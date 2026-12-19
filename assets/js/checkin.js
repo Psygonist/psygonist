@@ -17,6 +17,12 @@
 
   function multiline(text) { return String(text).split('\n').map(V.inline).join('<br>'); }
   function sigOf(f) { return f.map(function (it) { return it.kind === 'question' ? it.id : '#'; }).join('|'); }
+  function isBirthYearQuestion(q) {
+    return !!q && q.type === 'open' && String(q.id).trim().toLowerCase() === 'geboortejaar';
+  }
+  function validBirthYear(value) {
+    return /^\d{4}$/.test(String(value).trim());
+  }
 
   function shell(kicker, right, pct, inner) {
     var bar = pct == null ? '' :
@@ -169,7 +175,11 @@
 
     if (q.type === 'choice') html += choiceHtml(q, cur);
     else if (q.type === 'scale') html += scaleHtml(q, cur);
-    else html += '<textarea class="field" id="ta" rows="5" aria-label="' + esc(q.prompt) + '">' + esc(cur || '') + '</textarea>';
+    else if (isBirthYearQuestion(q)) {
+      var birthError = cur && !validBirthYear(cur) ? '' : ' hidden';
+      html += '<input class="field input-field" id="ta" type="text" inputmode="numeric" autocomplete="bday-year" placeholder="Bijv. 1990" pattern="[0-9]{4}" aria-label="' + esc(q.prompt) + '" aria-describedby="birth-year-error" value="' + esc(cur || '') + '">' +
+        '<p class="field-error" id="birth-year-error"' + birthError + '>Vul een geboortejaar van precies vier cijfers in, bijvoorbeeld 1990.</p>';
+    } else html += '<textarea class="field" id="ta" rows="5" aria-label="' + esc(q.prompt) + '">' + esc(cur || '') + '</textarea>';
 
     var skip = q.type === 'open' ? '' : '<button class="btn btn-ghost" data-act="skip">Overslaan</button>';
     var nextLabel = q.type === 'open' && !(cur && String(cur).trim()) ? 'Overslaan' : 'Verder <span class="arrow">→</span>';
@@ -217,6 +227,10 @@
   /* ---------- antwoorden en navigatie ---------- */
 
   function canNext(q) {
+    if (isBirthYearQuestion(q)) {
+      var birthValue = st.answers[q.id];
+      return birthValue == null || validBirthYear(birthValue);
+    }
     if (q.type === 'open') return true;
     var a = st.answers[q.id];
     return a != null && !(Array.isArray(a) && !a.length);
@@ -231,6 +245,13 @@
     if (v == null || v === '' || (Array.isArray(v) && !v.length)) delete st.answers[q.id];
     else st.answers[q.id] = v;
     var btn = document.getElementById('nextBtn');
+    if (isBirthYearQuestion(q)) {
+      var input = document.getElementById('ta');
+      var error = document.getElementById('birth-year-error');
+      var invalid = typeof v === 'string' && v.trim() !== '' && !validBirthYear(v);
+      if (input) input.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+      if (error) error.hidden = !invalid;
+    }
     if (btn) {
       btn.disabled = !canNext(q);
       if (q.type === 'open') btn.innerHTML = (typeof v === 'string' && v.trim()) ? 'Verder <span class="arrow">→</span>' : 'Overslaan';

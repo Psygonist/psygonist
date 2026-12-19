@@ -299,6 +299,11 @@ button, input, textarea, select { font: inherit; color: inherit; }
   display: block; width: 100%; min-height: 9rem; margin-top: 1.75rem; padding: 1rem 1.1rem; resize: vertical;
   border: 1px solid hsl(var(--border)); border-radius: 1rem; background: hsl(var(--card)); line-height: 1.6;
 }
+.field.input-field { min-height: 0; height: 3.5rem; resize: none; }
+.field::placeholder { color: hsl(var(--muted-foreground)); opacity: .65; }
+.field[aria-invalid="true"] { border-color: hsl(10 65% 48%); }
+.field-error { margin: .65rem 0 0; color: hsl(10 65% 38%); font-size: .875rem; }
+.field-error[hidden] { display: none; }
 .field:focus { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; border-color: transparent; }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 2.25rem; }
