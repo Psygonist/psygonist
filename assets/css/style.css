@@ -45,31 +45,8 @@
   --font-sans: "Karla", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: 165 24% 9%;
-    --foreground: 40 32% 92%;
-    --card: 165 20% 12%;
-    --primary-foreground: 165 24% 9%;
-    --secondary: 165 16% 17%;
-    --muted-foreground: 40 12% 68%;
-    --accent-foreground: 165 24% 9%;
-    --destructive: 5 60% 62%;
-    --border: 165 12% 24%;
-    --ring: 16 52% 58%;
-    --clay: 16 52% 58%;
-    --clay-deep: 16 50% 52%;
-    --clay-darker: 16 50% 60%;
-    --pine: 40 32% 92%;
-    --pine-soft: 40 18% 76%;
-    --sage: 150 16% 44%;
-    --sand: 165 16% 17%;
-    --hairline: 165 12% 24%;
-  }
-}
-
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { color-scheme: light; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   margin: 0;
   min-height: 100vh;
