@@ -1,0 +1,350 @@
+/* Check-in: leest data/vragenlijst.txt, toont toestemming en vragen, bewaart antwoorden in de browser. */
+(function () {
+  'use strict';
+
+  var V = window.Vragenlijst;
+  var S = window.PsyStore;
+  var root = document.getElementById('checkin');
+  if (!root) return;
+
+  var esc = V.escapeHtml;
+  var doc = null;
+  var flow = [];
+  var st = null;
+  var timer = null;
+
+  /* ---------- hulpfuncties ---------- */
+
+  function multiline(text) { return String(text).split('\n').map(V.inline).join('<br>'); }
+  function sigOf(f) { return f.map(function (it) { return it.kind === 'question' ? it.id : '#'; }).join('|'); }
+
+  function shell(kicker, right, pct, inner) {
+    var bar = pct == null ? '' :
+      '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct +
+      '" aria-label="Voortgang van de check-in"><div style="width:' + pct + '%"></div></div>';
+    var banner = S.available() ? '' :
+      '<p class="ci-banner" role="alert">Je browser laat hier geen opslag toe (bijvoorbeeld in een privévenster). ' +
+      'Je kunt de check-in invullen, maar er wordt niets bewaard nadat je de pagina verlaat.</p>';
+    var foot = S.available() ?
+      '<p class="ci-foot">Je antwoorden worden automatisch bewaard. Je kunt altijd stoppen en later verdergaan.</p>' : '';
+    return '<div class="ci-top"><div class="ci-meta"><p class="kicker">' + esc(kicker) + '</p><p class="small muted">' +
+      esc(right || '') + '</p></div>' + bar + '</div>' + banner + '<div class="ci-card">' + inner + '</div>' + foot;
+  }
+
+  function show(html) {
+    root.innerHTML = html;
+    var f = root.querySelector('[data-focus]');
+    if (f) f.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- laden ---------- */
+
+  function boot() {
+    fetch('data/vragenlijst.txt', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(function (text) {
+        doc = V.parse(text);
+        doc.warnings.forEach(function (w) { console.warn('[vragenlijst]', w); });
+        route();
+      })
+      .catch(function (err) {
+        console.error(err);
+        show(shell('Check-in', '', null,
+          '<h1 class="q-title" tabindex="-1" data-focus>De vragenlijst kon niet worden geladen.</h1>' +
+          '<div class="ci-body"><p>Open deze pagina via een webserver (bijvoorbeeld GitHub Pages, of lokaal met ' +
+          '<code>python3 -m http.server</code>). Rechtstreeks vanaf je bestandssysteem openen werkt niet, ' +
+          'omdat de browser dan het bestand <code>data/vragenlijst.txt</code> niet mag lezen.</p></div>' +
+          '<div class="actions"><a class="btn btn-ghost" href="index.html">Naar het begin</a></div>'));
+      });
+  }
+
+  function route() {
+    if (doc.consent && !S.consent()) return showConsent();
+    var d = S.draft();
+    if (d && validDraft(d)) return showResume(d);
+    startNew();
+  }
+
+  /* ---------- toestemming ---------- */
+
+  function showConsent() {
+    var c = doc.consent;
+    var labels = c.buttons.length ? c.buttons : ['Accepteren'];
+    var acceptIdx = labels.findIndex(function (l) { return /^accept|^akkoord|^ja\b/i.test(l); });
+    if (acceptIdx < 0) acceptIdx = labels.length - 1;
+    var accept = labels[acceptIdx];
+    var declines = labels.filter(function (_, i) { return i !== acceptIdx; });
+    var inner = '<div class="consent"><h1 class="q-title" tabindex="-1" data-focus>' + V.inline(c.title || 'Voordat je begint') + '</h1>' +
+      V.renderBlocks(c.blocks) + '</div>' +
+      '<div class="actions"><button class="btn btn-primary" data-act="accept">' + esc(accept) + '</button>' +
+      declines.map(function (l) { return '<button class="btn btn-ghost" data-act="decline">' + esc(l) + '</button>'; }).join('') + '</div>';
+    show(shell('Vooraf', '', null, inner));
+  }
+
+  function showDeclined() {
+    show(shell('Vooraf', '', null,
+      '<h1 class="q-title" tabindex="-1" data-focus>Geen probleem.</h1>' +
+      '<div class="ci-body"><p>Er is niets bewaard. Je kunt later altijd terugkomen.</p></div>' +
+      '<div class="actions"><a class="btn btn-ghost" href="index.html">Naar het begin</a></div>'));
+  }
+
+  /* ---------- starten en hervatten ---------- */
+
+  function isHalfway(list) {
+    var has = doc.items.some(function (it) { return it.trigger.type === 'halfway'; });
+    if (!has || !list.length || S.flag('halfwayAsked')) return false;
+    var days = Number(doc.settings.requiredDays) || 365;
+    return (Date.now() - new Date(list[0].ts).getTime()) / 86400000 >= days / 2;
+  }
+
+  function startNew() {
+    var list = S.entries();
+    var today = S.dayKey(new Date());
+    var ctx = {
+      n: list.filter(function (e) { return S.dayKey(e.ts) === today; }).length + 1,
+      first: list.length === 0,
+      halfway: isHalfway(list)
+    };
+    flow = V.buildFlow(doc, ctx);
+    if (!flow.length) {
+      show(shell('Check-in', '', null, '<h1 class="q-title" tabindex="-1" data-focus>Er zijn geen vragen gevonden.</h1>'));
+      return;
+    }
+    st = { ctx: ctx, idx: V.normalize(flow, 0), history: [], answers: {}, startedAt: new Date().toISOString(), committed: false, saved: false, sig: sigOf(flow) };
+    renderItem();
+  }
+
+  function validDraft(d) {
+    if (!d || !d.ctx || !Array.isArray(d.history) || typeof d.idx !== 'number') return false;
+    var f = V.buildFlow(doc, d.ctx);
+    return d.sig === sigOf(f) && d.idx >= 0 && d.idx < f.length;
+  }
+
+  function showResume(d) {
+    show(shell('Check-in', '', null,
+      '<h1 class="q-title" tabindex="-1" data-focus>Je was een check-in begonnen.</h1>' +
+      '<div class="ci-body"><p>Wil je verdergaan waar je was gebleven?</p></div>' +
+      '<div class="actions"><button class="btn btn-primary" data-act="resume">Verdergaan</button>' +
+      '<button class="btn btn-ghost" data-act="restart">Opnieuw beginnen</button></div>'));
+    root._draft = d;
+  }
+
+  function resume(d) {
+    flow = V.buildFlow(doc, d.ctx);
+    st = { ctx: d.ctx, idx: d.idx, history: d.history, answers: d.answers || {}, startedAt: d.startedAt, committed: false, saved: false, sig: d.sig };
+    renderItem();
+  }
+
+  /* ---------- schermen ---------- */
+
+  function renderItem() {
+    var it = flow[st.idx];
+    var closing = !V.hasQuestionFrom(flow, st.idx);
+    var pct = Math.max(3, Math.min(100, Math.round(100 * st.idx / flow.length)));
+    var part = V.partInfo(flow, st.idx);
+    var kicker = closing ? 'Afsluiting' : 'Check-in';
+    var right = closing ? '' : 'Deel ' + part.current + ' van ' + part.total;
+    show(shell(kicker, right, pct, it.kind === 'question' ? questionHtml(it) : instructionHtml(it)));
+  }
+
+  function backButton() {
+    return (st.history.length && !st.committed) ? '<button class="btn btn-quiet" data-act="back">← Terug</button>' : '';
+  }
+
+  function instructionHtml(it) {
+    var last = st.idx === flow.length - 1;
+    return '<div class="ci-body" tabindex="-1" data-focus>' + V.renderBlocks(it.blocks) + '</div>' +
+      '<div class="actions">' + backButton() + '<span class="spacer"></span>' +
+      '<button class="btn btn-primary" data-act="next">' + (last ? 'Klaar' : 'Verder <span class="arrow">→</span>') + '</button></div>';
+  }
+
+  function questionHtml(q) {
+    var cur = st.answers[q.id];
+    var notes = V.attachedNotes(flow, st.idx).map(function (n) {
+      return '<div class="note">' + V.renderBlocks(n.blocks) + '</div>';
+    }).join('');
+    var html = notes + '<h1 class="q-title" tabindex="-1" data-focus>' + multiline(q.prompt) + '</h1>';
+    if (q.multi) html += '<p class="q-hint">Je mag meerdere antwoorden kiezen.</p>';
+
+    if (q.type === 'choice') html += choiceHtml(q, cur);
+    else if (q.type === 'scale') html += scaleHtml(q, cur);
+    else html += '<textarea class="field" id="ta" rows="5" aria-label="' + esc(q.prompt) + '">' + esc(cur || '') + '</textarea>';
+
+    var skip = q.type === 'open' ? '' : '<button class="btn btn-ghost" data-act="skip">Overslaan</button>';
+    var nextLabel = q.type === 'open' && !(cur && String(cur).trim()) ? 'Overslaan' : 'Verder <span class="arrow">→</span>';
+    html += '<div class="actions">' + backButton() + '<span class="spacer"></span>' + skip +
+      '<button class="btn btn-primary" id="nextBtn" data-act="next"' + (canNext(q) ? '' : ' disabled') + '>' + nextLabel + '</button></div>';
+    return html;
+  }
+
+  function choiceHtml(q, cur) {
+    var type = q.multi ? 'checkbox' : 'radio';
+    return '<fieldset class="choices' + (q.options.length > 6 ? ' cols' : '') + '"><legend class="visually-hidden">' + esc(q.prompt) + '</legend>' +
+      q.options.map(function (o, i) {
+        var on = q.multi ? (Array.isArray(cur) && cur.indexOf(o.label) > -1) : cur === o.label;
+        return '<label class="choice' + (q.multi ? ' multi' : '') + '"><input type="' + type + '" name="a" value="' + i + '"' + (on ? ' checked' : '') +
+          '><span>' + esc(o.label) + '</span></label>';
+      }).join('') + '</fieldset>';
+  }
+
+  function scaleHtml(q, cur) {
+    var s = q.scale;
+    var n = s.max - s.min + 1;
+    var labels = (s.minLabel || s.maxLabel) ? [s.minLabel, s.maxLabel] : null;
+    if (n <= 10) {
+      var cells = '';
+      for (var v = s.min; v <= s.max; v++) {
+        cells += '<label><input type="radio" name="a" value="' + v + '"' + (cur === v ? ' checked' : '') + '><span>' + v + '</span></label>';
+      }
+      return '<fieldset class="scale"><legend class="visually-hidden">' + esc(q.prompt) + '</legend><div class="scale-row" style="--n:' + n + '">' + cells + '</div>' +
+        (labels ? '<div class="scale-labels"><span>' + esc(labels[0]) + '</span><span>' + esc(labels[1]) + '</span></div>' : '') + '</fieldset>';
+    }
+    var start = cur == null ? Math.round((s.min + s.max) / 2) : cur;
+    return '<div class="slider"><output id="sl-out" for="sl" class="' + (cur == null ? 'empty' : '') + '">' + (cur == null ? 'Schuif om te kiezen' : cur) + '</output>' +
+      '<input id="sl" type="range" min="' + s.min + '" max="' + s.max + '" step="1" value="' + start + '" aria-label="' + esc(q.prompt) + '">' +
+      '<div class="slider-ends"><span>' + (labels && labels[0] ? esc(labels[0]) : s.min) + '</span><span>' + (labels && labels[1] ? esc(labels[1]) : s.max) + '</span></div></div>';
+  }
+
+  function showDone() {
+    var saved = st && st.saved;
+    show(shell('Klaar', '', 100,
+      '<h1 class="q-title" tabindex="-1" data-focus>' + (saved ? 'Je check-in is bewaard.' : 'Er is niets bewaard.') + '</h1>' +
+      '<div class="ci-body"><p>' + (saved ? 'Je vindt hem terug in je overzicht, alleen op dit apparaat.' : 'Je hebt alle vragen overgeslagen, dus er is niets opgeslagen.') + '</p></div>' +
+      '<div class="actions"><a class="btn btn-primary" href="overzicht.html">Bekijk je overzicht</a><a class="btn btn-ghost" href="index.html">Naar het begin</a></div>'));
+  }
+
+  /* ---------- antwoorden en navigatie ---------- */
+
+  function canNext(q) {
+    if (q.type === 'open') return true;
+    var a = st.answers[q.id];
+    return a != null && !(Array.isArray(a) && !a.length);
+  }
+
+  function saveDraft() {
+    if (st.committed) return;
+    S.setDraft({ ctx: st.ctx, idx: st.idx, history: st.history, answers: st.answers, startedAt: st.startedAt, sig: st.sig });
+  }
+
+  function setAnswer(q, v) {
+    if (v == null || v === '' || (Array.isArray(v) && !v.length)) delete st.answers[q.id];
+    else st.answers[q.id] = v;
+    var btn = document.getElementById('nextBtn');
+    if (btn) {
+      btn.disabled = !canNext(q);
+      if (q.type === 'open') btn.innerHTML = (typeof v === 'string' && v.trim()) ? 'Verder <span class="arrow">→</span>' : 'Overslaan';
+    }
+    saveDraft();
+  }
+
+  function autoAdvance() {
+    clearTimeout(timer);
+    var at = st.idx;
+    timer = setTimeout(function () { if (st && st.idx === at) go(false); }, 350);
+  }
+
+  function commit() {
+    var answers = {};
+    st.history.forEach(function (i) {
+      var it = flow[i];
+      if (it && it.kind === 'question' && st.answers[it.id] != null) answers[it.id] = st.answers[it.id];
+    });
+    if (Object.keys(answers).length) {
+      S.addEntry({ id: S.uid(), ts: st.startedAt, n: st.ctx.n, answers: answers });
+      st.saved = true;
+    }
+    if (st.ctx.halfway) S.setFlag('halfwayAsked', true);
+    S.clearDraft();
+    st.committed = true;
+  }
+
+  function go(skip) {
+    clearTimeout(timer);
+    var it = flow[st.idx];
+    var ans = null;
+    if (it.kind === 'question') {
+      if (skip) delete st.answers[it.id];
+      else {
+        var a = st.answers[it.id];
+        if (typeof a === 'string') { a = a.trim(); if (a) st.answers[it.id] = a; else { delete st.answers[it.id]; a = null; } }
+        ans = (a == null || (Array.isArray(a) && !a.length)) ? null : a;
+      }
+    }
+    st.history.push(st.idx);
+    var next = V.nextIndex(flow, st.idx, ans);
+    if (!st.committed && !V.hasQuestionFrom(flow, next)) commit();
+    if (next >= flow.length) return showDone();
+    st.idx = next;
+    saveDraft();
+    renderItem();
+  }
+
+  function back() {
+    clearTimeout(timer);
+    if (st.committed || !st.history.length) return;
+    st.idx = st.history.pop();
+    saveDraft();
+    renderItem();
+  }
+
+  /* ---------- events ---------- */
+
+  root.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.id === 'sl') { onSlider(t); return; }
+    // Opnieuw tikken op het al gekozen antwoord (bijv. na "Terug") bevestigt de vraag.
+    if (st && t.name === 'a' && t.type === 'radio') {
+      var q = flow[st.idx];
+      var val = q.type === 'scale' ? Number(t.value) : (q.options[Number(t.value)] || {}).label;
+      if (st.answers[q.id] !== undefined && st.answers[q.id] === val) autoAdvance();
+      return;
+    }
+    var b = e.target.closest('[data-act]');
+    if (!b || b.disabled) return;
+    switch (b.getAttribute('data-act')) {
+      case 'accept': S.setConsent({ ts: new Date().toISOString() }); route(); break;
+      case 'decline': showDeclined(); break;
+      case 'resume': resume(root._draft); break;
+      case 'restart': S.clearDraft(); startNew(); break;
+      case 'next': go(false); break;
+      case 'skip': go(true); break;
+      case 'back': back(); break;
+    }
+  });
+
+  function onSlider(el) {
+    var q = flow[st.idx];
+    var out = document.getElementById('sl-out');
+    out.textContent = el.value;
+    out.classList.remove('empty');
+    setAnswer(q, Number(el.value));
+  }
+
+  root.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!st || t.name !== 'a') return;
+    var q = flow[st.idx];
+    if (q.type === 'choice') {
+      if (q.multi) {
+        var vals = [].slice.call(root.querySelectorAll('input[name="a"]:checked')).map(function (i) { return q.options[Number(i.value)].label; });
+        setAnswer(q, vals);
+      } else {
+        setAnswer(q, q.options[Number(t.value)].label);
+        autoAdvance();
+      }
+    } else if (q.type === 'scale') {
+      setAnswer(q, Number(t.value));
+      autoAdvance();
+    }
+  });
+
+  root.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!st) return;
+    if (t.id === 'sl') onSlider(t);
+    else if (t.id === 'ta') setAnswer(flow[st.idx], t.value);
+  });
+
+  boot();
+})();

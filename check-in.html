@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Check-in – Psygonist</title>
+<meta name="description" content="Beantwoord de vragen van je dagelijkse check-in in je eigen tempo.">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/karla-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Naar de inhoud</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Psygonist, naar het begin">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M12 12c-3.6 0-6.2-2.2-6.2-5.6C9.4 6.4 12 8.6 12 12Z"/><path d="M12 15c3.6 0 6.2-2.2 6.2-5.6C14.6 9.4 12 11.6 12 15Z"/></svg>
+      <span class="brand-name">Psygonist</span>
+      <span class="brand-tag">Kleine check-ins. Groter morgen.</span>
+    </a>
+    <nav class="nav" aria-label="Hoofdnavigatie">
+      <a href="overzicht.html">Overzicht</a>
+      <a href="uitleg.html">Uitleg</a>
+      <a class="nav-cta" href="check-in.html" aria-current="page">Check-in</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="paper-wash" style="min-height:70vh">
+  <div class="wrap" style="padding-block:2rem 5rem">
+    <div class="ci" id="checkin" aria-live="polite">
+      <noscript><p class="ci-banner">Voor de check-in is JavaScript nodig.</p></noscript>
+      <p class="muted" style="text-align:center;padding-block:3rem">Even laden…</p>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">Psygonist</p>
+        <p style="margin-top:.75rem;max-width:20rem">Een rustige, vrijblijvende check-in om te merken wat er in je omgaat, voordat het te veel wordt.</p>
+      </div>
+      <div>
+        <p class="kicker">Ga naar</p>
+        <ul>
+          <li><a href="check-in.html">Check-in starten</a></li>
+          <li><a href="overzicht.html">Je overzicht</a></li>
+          <li><a href="uitleg.html">Uitleg en helpende informatie</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="kicker">Hulp nodig</p>
+        <p>Deze app vervangt geen zorg. Bij acute klachten of gedachten aan zelfdoding: neem contact op met je huisarts of met 113 Zelfmoordpreventie (113 of 0800-0113).</p>
+      </div>
+    </div>
+    <p class="footer-note">Je antwoorden worden alleen in je eigen browser bewaard en zijn alleen op dit apparaat terug te zien.</p>
+  </div>
+</footer>
+<script src="assets/js/parser.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/checkin.js"></script>
+</body>
+</html>
