@@ -304,6 +304,7 @@
       if (it && it.kind === 'question' && st.answers[it.id] != null) answers[it.id] = st.answers[it.id];
     });
     st.finalAnswers = answers;
+    st.savedAt = new Date().toISOString();
     if (Object.keys(answers).length) {
       S.addEntry({ id: S.uid(), ts: st.startedAt, n: st.ctx.n, answers: answers });
       st.saved = true;
@@ -364,7 +365,7 @@
       case 'next': go(false); break;
       case 'skip': go(true); break;
       case 'back': back(); break;
-      case 'print': window.print(); break;
+      case 'print': window.PsyPdf.save(V, doc, { ts: st.savedAt || new Date().toISOString(), answers: st.finalAnswers || {} }); break;
     }
   });
 

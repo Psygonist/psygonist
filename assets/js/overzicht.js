@@ -301,13 +301,9 @@
     else if (act === 'csv') exportCsv();
     else if (act === 'more') { shown += PAGE; drawLog(); }
     else if (act === 'print') {
-      var li = b.closest('li');
-      if (li) li.classList.add('print-this');
-      document.body.classList.add('print-one');
-      var done = function () { document.body.classList.remove('print-one'); if (li) li.classList.remove('print-this'); window.removeEventListener('afterprint', done); };
-      window.addEventListener('afterprint', done);
-      var det = li && li.querySelector('details'); if (det) det.open = true;
-      window.print();
+      var id = b.getAttribute('data-id');
+      var entry = entries.filter(function (e) { return e.id === id; })[0];
+      if (entry) window.PsyPdf.save(V, doc, entry);
     } else if (act === 'del') {
       if (window.confirm('Deze check-in definitief wissen?')) { S.deleteEntry(b.getAttribute('data-id')); render(); }
     } else if (act === 'wipe') {
