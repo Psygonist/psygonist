@@ -94,7 +94,7 @@ Door op **Accepteren** te drukken, laat je weten dat je dit hebt gelezen en dat 
 >>> Accepteren
 
 
-/* !QuestionAtStart
+!QuestionAtStart
 Geboortejaar
 De volgende vraag is eenmalig.
 Wat is je geboortejaar?
@@ -103,12 +103,11 @@ Wat is je geboortejaar?
 !InstructionAtStart
 Nu starten we met de echte vragenlijst.
 Antwoord gerust eerlijk, je bent helemaal anoniem. 
-*/
 
 
 
 
-!QuestionAfterLotusResponse:halfway
+!Question
 Vooruitgang
 Heb je het gevoel dat je vooruitgaat?
 >>> Ja
