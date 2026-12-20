@@ -407,3 +407,67 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .note-card h2 { font-size: 1.25rem; }
 .note-card p { margin-top: .75rem; line-height: 1.7; color: hsl(var(--pine-soft)); }
 .note-card .btn { margin-top: 1.75rem; }
+
+/* ---------- overzicht: grafiek en lijst (nieuw) ---------- */
+.panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; }
+.panel:first-child { margin-top: 0; }
+.chart .bar-b { fill: hsl(var(--clay) / .85); }
+.chart .line-d { fill: none; stroke: hsl(var(--pine)); stroke-width: 2; stroke-dasharray: 5 5; stroke-linecap: round; stroke-linejoin: round; }
+.chart .dot-d { fill: hsl(var(--card)); stroke: hsl(var(--pine)); stroke-width: 2; }
+ul.log { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .6rem; }
+ul.log > li > details { border: 1px solid hsl(var(--hairline)); border-radius: 1rem; background: hsl(var(--card)); }
+ul.log summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; padding: .9rem 1.1rem; cursor: pointer; list-style: none; }
+ul.log summary::-webkit-details-marker { display: none; }
+ul.log summary::after { display: none; }
+ul.log .s-main { display: grid; gap: .15rem; }
+ul.log .s-main b { font-weight: 500; color: hsl(var(--pine)); }
+ul.log .s-score { display: flex; gap: 1rem; font-size: .8125rem; color: hsl(var(--pine-soft)); font-variant-numeric: tabular-nums; }
+ul.log .entry-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding-top: 1rem; }
+ul.log .entry-part { margin-top: 1.5rem; }
+ul.log .entry-part dl { margin: .75rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .9rem 1.5rem; }
+ul.log .row-actions { margin-top: 1.5rem; }
+.log-foot { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; }
+
+/* ---------- eindscherm check-in ---------- */
+.done { max-width: 42rem; margin-inline: auto; }
+.done-card { padding: 2.5rem 1.5rem; }
+@media (min-width: 40rem) { .done-card { padding: 2.5rem; } }
+.done-lead { margin-top: 1rem; line-height: 1.7; color: hsl(var(--pine-soft)); }
+.done-stats { margin: 2rem 0 0; display: grid; gap: 1rem; }
+@media (min-width: 40rem) { .done-stats { grid-template-columns: repeat(3, 1fr); } }
+.done-stats > div { border-radius: 1rem; background: hsl(var(--secondary) / .7); padding: 1rem 1.25rem; }
+.done-stats dd { margin: .5rem 0 0; font-family: var(--font-display); font-size: 1.5rem; color: hsl(var(--pine)); }
+.done-help { margin-top: 1.5rem; display: grid; gap: 1.5rem; }
+@media (min-width: 40rem) { .done-help { grid-template-columns: 1fr 1fr; } }
+.dots { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .75rem; }
+.dots li { display: flex; gap: .75rem; font-size: .875rem; line-height: 1.6; color: hsl(var(--pine-soft)); }
+.dots li > span { flex: none; margin-top: .55em; width: .375rem; height: .375rem; border-radius: 50%; background: hsl(var(--clay) / .7); }
+.dots li.dot-sage > span { background: hsl(var(--sage)); }
+.done-actions { margin-top: 2rem; align-items: center; }
+.link-quiet { font-size: .875rem; color: hsl(var(--pine)); border-bottom: 1px solid hsl(var(--pine) / .3); padding-bottom: .125rem; text-decoration: none; }
+
+/* ---------- afdrukken / bewaren als pdf ---------- */
+@media print {
+  .site-header, .site-footer, .skip-link, .ci-top, .ci-foot, .actions, .done-actions, .tools, .log-foot, .entry-head button, .row-actions, .ov-head a, .nav { display: none !important; }
+  body { background: #fff; }
+  body.print-one .ov > *:not(#overzicht), body.print-one #overzicht > section:not(:has(.print-this)) { display: none !important; }
+  body.print-one ul.log > li:not(.print-this) { display: none !important; }
+  body.print-one .panel-head, body.print-one .panel > .sub { display: none; }
+  .panel, .ci-card, ul.log > li > details { border: 0 !important; box-shadow: none !important; }
+}
+
+/* ---------- check-in: keuzechips en 1-7-knoppen ---------- */
+.chips { margin: 2rem 0 0; padding: 0; border: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: .625rem; }
+.chip { position: relative; display: block; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip > span { display: block; padding: .625rem 1rem; border: 1px solid hsl(var(--hairline)); border-radius: 999px; background: hsl(var(--background) / .6);
+  font-size: .875rem; line-height: 1.4; color: hsl(var(--pine-soft)); transition: background-color .15s, border-color .15s, color .15s; }
+.chip:hover > span { border-color: hsl(var(--clay) / .5); background: hsl(var(--sand)); }
+.chip input:checked + span, .chip:hover input:checked + span { border-color: hsl(var(--clay-deep)); background: hsl(var(--clay-deep)); color: hsl(var(--accent-foreground)); }
+.chip input:focus-visible + span { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+.scale-row { gap: .375rem; }
+@media (min-width: 40rem) { .scale-row { gap: .5rem; } }
+.scale-row span { height: 3.5rem; min-height: 3.5rem; border-color: hsl(var(--hairline)); border-radius: .75rem; background: hsl(var(--background) / .6); font-family: var(--font-sans); font-size: 1rem; color: hsl(var(--pine-soft)); }
+.scale-row label:hover span { border-color: hsl(var(--clay) / .5); background: hsl(var(--sand)); }
+.scale-row input:checked + span, .scale-row label:hover input:checked + span { background: hsl(var(--clay-deep)); border-color: hsl(var(--clay-deep)); color: hsl(var(--accent-foreground)); }
+.scale-labels { margin-top: .75rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .18em; }

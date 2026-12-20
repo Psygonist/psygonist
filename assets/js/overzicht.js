@@ -11,6 +11,9 @@
   var doc = null;
   var entries = [];
   var qmap = {};
+  var PAGE = 10;
+  var shown = 0;
+  var parts = {};
 
   var fDay = new Intl.DateTimeFormat('nl-NL', { weekday: 'short', day: 'numeric', month: 'short' });
   var fShort = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'short' });
@@ -29,6 +32,7 @@
       .then(function (t) {
         doc = V.parse(t);
         doc.items.forEach(function (it) { if (it.kind === 'question') qmap[it.id] = it; });
+        parts = window.PsyScores.partIndex(V, doc);
         render();
       })
       .catch(function (err) {
@@ -47,34 +51,24 @@
         'je belasting en de signalen die je opmerkte.</p><a class="btn btn-primary btn-md" href="check-in.html">Start je eerste check-in</a></div>';
       return;
     }
-    var days = {};
-    entries.forEach(function (e) { days[S.dayKey(e.ts)] = 1; });
-    var first = new Date(entries[0].ts);
-    var last = new Date(entries[entries.length - 1].ts);
-
     root.innerHTML =
-      '<div class="stats">' +
-        stat('Check-ins', entries.length, 'sinds ' + fLong.format(first)) +
-        stat('Dagen', Object.keys(days).length, 'met minstens één check-in') +
-        stat('Laatste', fShort.format(last), fTime.format(last) + ' uur') +
-      '</div>' +
+      chartHtml() +
+      '<section class="panel" aria-labelledby="h-log"><div class="panel-head"><h2 id="h-log">Alle check-ins</h2>' +
+        '<span class="small muted" id="log-count"></span></div><ul class="log" id="log"></ul>' +
+        '<div class="log-foot"><button class="btn btn-ghost btn-sm" data-act="more" id="more">Meer check-ins laden</button>' +
+        '<button class="btn btn-danger btn-sm" data-act="wipe">Alle check-ins wissen</button></div></section>' +
       '<section class="panel" aria-labelledby="h-verken"><h2 id="h-verken">Verloop per vraag</h2>' +
         '<p class="sub">Kies een vraag om te zien hoe je antwoorden zich over de tijd gedragen. Bij schaalvragen is elke stip één check-in.</p>' +
         explorerSelect() + '<div id="explorer-out" aria-live="polite"></div></section>' +
       yesPanel() +
-      '<section class="panel" aria-labelledby="h-log"><h2 id="h-log">Logboek</h2>' +
-        '<p class="sub">Al je check-ins, nieuwste eerst. Open er een om je antwoorden te lezen.</p><div class="log" id="log">' + logHtml() + '</div></section>' +
       '<section class="panel" aria-labelledby="h-data"><h2 id="h-data">Je gegevens</h2>' +
-        '<p class="sub">Je antwoorden staan alleen in deze browser, op dit apparaat. Je kunt ze downloaden om te bewaren of mee te nemen naar een gesprek, of voorgoed wissen.</p>' +
+        '<p class="sub">Je antwoorden staan alleen in deze browser, op dit apparaat. Je kunt ze downloaden om te bewaren of mee te nemen naar een gesprek.</p>' +
         '<div class="tools"><button class="btn btn-ghost btn-sm" data-act="json">Download als JSON</button>' +
-        '<button class="btn btn-ghost btn-sm" data-act="csv">Download als CSV (Excel)</button>' +
-        '<button class="btn btn-danger btn-sm" data-act="wipe">Alles wissen</button></div></section>';
+        '<button class="btn btn-ghost btn-sm" data-act="csv">Download als CSV (Excel)</button></div></section>';
 
+    shown = Math.min(shown || PAGE, entries.length);
+    drawLog();
     drawExplorer(document.getElementById('sel').value);
-  }
-
-  function stat(label, value, sub) {
-    return '<div class="stat"><p class="kicker">' + esc(label) + '</p><p class="v">' + esc(value) + '</p><p class="s">' + esc(sub) + '</p></div>';
   }
 
   /* ---------- verkenner ---------- */
@@ -187,21 +181,84 @@
       }).join('') + '</ul></section>';
   }
 
-  /* ---------- logboek ---------- */
+  /* ---------- grafiek: belasting en draagkracht ---------- */
 
-  function logHtml() {
-    return entries.slice().reverse().map(function (e) {
-      var d = new Date(e.ts);
-      var ids = Object.keys(e.answers);
-      var ordered = doc.items.filter(function (it) { return it.kind === 'question' && e.answers[it.id] != null; }).map(function (it) { return it.id; });
-      ids.forEach(function (id) { if (ordered.indexOf(id) < 0) ordered.push(id); });
-      return '<details data-id="' + esc(e.id) + '"><summary><b>' + esc(fDay.format(d)) + ' · ' + esc(fTime.format(d)) + '</b>' +
-        '<span class="meta">' + ids.length + (ids.length === 1 ? ' antwoord' : ' antwoorden') + '</span></summary><div class="body"><dl>' +
-        ordered.map(function (id) {
-          var q = qmap[id];
-          return '<div><dt>' + esc(q ? short(q.prompt, 160) : id) + '</dt><dd>' + esc(V.formatAnswer(q, e.answers[id])) + '</dd></div>';
-        }).join('') + '</dl><div class="row-actions"><button class="btn btn-danger btn-sm" data-act="del" data-id="' + esc(e.id) + '">Deze check-in wissen</button></div></div></details>';
+  function scoresOf(e) { return window.PsyScores.compute(V, doc, e.answers); }
+
+  function chartHtml() {
+    var list = entries.slice(-14);
+    var W = 640, H = 220, L = 30, R = 10, T = 12, B = 30, iw = W - L - R, ih = H - T - B;
+    var slot = iw / list.length, bw = Math.min(46, slot * 0.6);
+    var Y = function (v) { return T + ih * (1 - v / 7); };
+    var g = '';
+    for (var v = 0; v <= 7; v += 1) {
+      g += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/>' +
+        '<text class="axis-t" x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + '</text>';
+    }
+    var bars = '', pts = [], labels = '';
+    list.forEach(function (e, i) {
+      var sc = scoresOf(e), cx = L + slot * (i + 0.5);
+      if (sc.belasting != null) {
+        bars += '<rect class="bar-b" x="' + (cx - bw / 2).toFixed(1) + '" y="' + Y(sc.belasting).toFixed(1) + '" width="' + bw.toFixed(1) +
+          '" height="' + (Y(0) - Y(sc.belasting)).toFixed(1) + '" rx="4"><title>Belasting ' + num(sc.belasting) + ' van 7</title></rect>';
+      }
+      if (sc.draagkracht != null) {
+        pts.push([cx, Y(sc.draagkracht)]);
+      }
+      if (list.length <= 8 || i % Math.ceil(list.length / 7) === 0 || i === list.length - 1) {
+        labels += '<text class="axis-t" x="' + cx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(fShort.format(new Date(e.ts))) + '</text>';
+      }
+    });
+    var line = pts.length > 1 ? '<path class="line-d" d="' + pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ') + '"/>' : '';
+    var dots = pts.map(function (p) { return '<circle class="dot-d" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.5"/>'; }).join('');
+    var last = scoresOf(list[list.length - 1]);
+    return '<section class="panel" aria-labelledby="h-bel"><div class="panel-head"><h2 id="h-bel">Belasting over je laatste check-ins</h2><span class="small muted">Schaal 1 – 7</span></div>' +
+      '<div class="chart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc('Belasting en draagkracht van je laatste ' + list.length + ' check-ins. Laatste: belasting ' + num(last.belasting) + ', draagkracht ' + num(last.draagkracht) + '.') + '">' +
+      g + bars + line + dots + labels + '</svg></div>' +
+      '<p class="small muted" style="margin-top:.75rem">De balk toont je belasting, de stippellijn je draagkracht.</p></section>';
+  }
+
+  /* ---------- lijst met check-ins ---------- */
+
+  function humanize(id) {
+    var t = id.replace(/-/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+
+  function entryBody(e) {
+    var P = window.PsyScores.PART_NAMES;
+    var groups = {};
+    doc.items.forEach(function (it) {
+      if (it.kind !== 'question' || e.answers[it.id] == null) return;
+      var k = Math.min(parts[it.id] || 0, P.length - 1);
+      (groups[k] = groups[k] || []).push(it);
+    });
+    return '<div class="entry-head"><p>' + esc(fLong.format(new Date(e.ts))) + '</p>' +
+      '<button type="button" class="btn btn-ghost btn-sm" data-act="print" data-id="' + esc(e.id) + '">Bewaar als pdf</button></div>' +
+      P.map(function (name, k) {
+        if (!groups[k]) return '';
+        return '<div class="entry-part"><p class="kicker">' + esc(name) + '</p><dl>' + groups[k].map(function (q) {
+          return '<div><dt>' + esc(humanize(q.id)) + '</dt><dd>' + esc(V.formatAnswer(q, e.answers[q.id])) + '</dd></div>';
+        }).join('') + '</dl></div>';
+      }).join('');
+  }
+
+  function drawLog() {
+    var list = entries.slice().reverse();
+    var open = {};
+    [].forEach.call(document.querySelectorAll('#log details[open]'), function (d) { open[d.getAttribute('data-id')] = 1; });
+    var firstRender = !document.querySelector('#log li');
+    document.getElementById('log').innerHTML = list.slice(0, shown).map(function (e, i) {
+      var d = new Date(e.ts), sc = scoresOf(e);
+      var sleep = e.answers.Slaapduur != null ? e.answers.Slaapduur + ' uur geslapen' : null;
+      var sig = sc.signalen ? sc.signalen + (sc.signalen === 1 ? ' signaal' : ' signalen') + ' benoemd' : 'geen signalen benoemd';
+      return '<li><details data-id="' + esc(e.id) + '"' + ((open[e.id] || (firstRender && i === 0)) ? ' open' : '') + '><summary>' +
+        '<span class="s-main"><b>' + esc(fDay.format(d) + ' · ' + fTime.format(d)) + '</b><span class="meta">' + esc([sleep, sig].filter(Boolean).join(' · ')) + '</span></span>' +
+        '<span class="s-score"><span>belasting ' + num(sc.belasting) + '</span><span>draagkracht ' + num(sc.draagkracht) + '</span></span></summary>' +
+        '<div class="body">' + entryBody(e) + '<div class="row-actions"><button class="btn btn-danger btn-sm" data-act="del" data-id="' + esc(e.id) + '">Verwijderen</button></div></div></details></li>';
     }).join('');
+    document.getElementById('log-count').textContent = Math.min(shown, entries.length) + ' van ' + entries.length + ' zichtbaar';
+    document.getElementById('more').disabled = shown >= entries.length;
   }
 
   /* ---------- export ---------- */
@@ -245,7 +302,16 @@
     var act = b.getAttribute('data-act');
     if (act === 'json') exportJson();
     else if (act === 'csv') exportCsv();
-    else if (act === 'del') {
+    else if (act === 'more') { shown += PAGE; drawLog(); }
+    else if (act === 'print') {
+      var li = b.closest('li');
+      if (li) li.classList.add('print-this');
+      document.body.classList.add('print-one');
+      var done = function () { document.body.classList.remove('print-one'); if (li) li.classList.remove('print-this'); window.removeEventListener('afterprint', done); };
+      window.addEventListener('afterprint', done);
+      var det = li && li.querySelector('details'); if (det) det.open = true;
+      window.print();
+    } else if (act === 'del') {
       if (window.confirm('Deze check-in definitief wissen?')) { S.deleteEntry(b.getAttribute('data-id')); render(); }
     } else if (act === 'wipe') {
       if (window.confirm('Alle check-ins en je toestemming wissen? Dit kan niet ongedaan worden gemaakt.')) { S.clearAll(); render(); }

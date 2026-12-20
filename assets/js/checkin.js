@@ -149,7 +149,8 @@
     var closing = !V.hasQuestionFrom(flow, st.idx);
     var pct = Math.max(3, Math.min(100, Math.round(100 * st.idx / flow.length)));
     var part = V.partInfo(flow, st.idx);
-    var kicker = closing ? 'Afsluiting' : 'Check-in';
+    var names = window.PsyScores.PART_NAMES;
+    var kicker = closing ? 'Afsluiting' : (part.total === names.length ? names[part.current - 1] : 'Check-in');
     var right = closing ? '' : 'Deel ' + part.current + ' van ' + part.total;
     show(shell(kicker, right, pct, it.kind === 'question' ? questionHtml(it) : instructionHtml(it)));
   }
@@ -171,7 +172,7 @@
       return '<div class="note">' + V.renderBlocks(n.blocks) + '</div>';
     }).join('');
     var html = notes + '<h1 class="q-title" tabindex="-1" data-focus>' + multiline(q.prompt) + '</h1>';
-    if (q.multi) html += '<p class="q-hint">Je mag meerdere antwoorden kiezen.</p>';
+    if (q.multi) html += '<p class="q-hint">Meerdere keuzes mogelijk</p>';
 
     if (q.type === 'choice') html += choiceHtml(q, cur);
     else if (q.type === 'scale') html += scaleHtml(q, cur);
@@ -190,10 +191,11 @@
 
   function choiceHtml(q, cur) {
     var type = q.multi ? 'checkbox' : 'radio';
-    return '<fieldset class="choices' + (q.options.length > 6 ? ' cols' : '') + '"><legend class="visually-hidden">' + esc(q.prompt) + '</legend>' +
+    var cls = q.multi ? 'chips' : 'choices' + (q.options.length > 6 ? ' cols' : '');
+    return '<fieldset class="' + cls + '"><legend class="visually-hidden">' + esc(q.prompt) + '</legend>' +
       q.options.map(function (o, i) {
         var on = q.multi ? (Array.isArray(cur) && cur.indexOf(o.label) > -1) : cur === o.label;
-        return '<label class="choice' + (q.multi ? ' multi' : '') + '"><input type="' + type + '" name="a" value="' + i + '"' + (on ? ' checked' : '') +
+        return '<label class="' + (q.multi ? 'chip' : 'choice') + '"><input type="' + type + '" name="a" value="' + i + '"' + (on ? ' checked' : '') +
           '><span>' + esc(o.label) + '</span></label>';
       }).join('') + '</fieldset>';
   }
@@ -216,12 +218,42 @@
       '<div class="slider-ends"><span>' + (labels && labels[0] ? esc(labels[0]) : s.min) + '</span><span>' + (labels && labels[1] ? esc(labels[1]) : s.max) + '</span></div></div>';
   }
 
+  function fmt1(n) { return n == null ? '–' : String(Math.round(n * 10) / 10).replace('.', ',') + ' / 7'; }
+
   function showDone() {
     var saved = st && st.saved;
-    show(shell('Klaar', '', 100,
-      '<h1 class="q-title" tabindex="-1" data-focus>' + (saved ? 'Je check-in is bewaard.' : 'Er is niets bewaard.') + '</h1>' +
-      '<div class="ci-body"><p>' + (saved ? 'Je vindt hem terug in je overzicht, alleen op dit apparaat.' : 'Je hebt alle vragen overgeslagen, dus er is niets opgeslagen.') + '</p></div>' +
-      '<div class="actions"><a class="btn btn-primary" href="overzicht.html">Bekijk je overzicht</a><a class="btn btn-ghost" href="index.html">Naar het begin</a></div>'));
+    if (!saved) {
+      show(shell('Klaar', '', 100,
+        '<h1 class="q-title" tabindex="-1" data-focus>Er is niets bewaard.</h1>' +
+        '<div class="ci-body"><p>Je hebt alle vragen overgeslagen, dus er is niets opgeslagen.</p></div>' +
+        '<div class="actions"><a class="btn btn-primary" href="index.html">Naar het begin</a></div>'));
+      return;
+    }
+    var sc = window.PsyScores.compute(V, doc, st.finalAnswers || {});
+    var li = function (t, cls) { return '<li class="' + cls + '"><span aria-hidden="true"></span>' + t + '</li>'; };
+    var niet = ['Zwijgen en blijven staan is niet hetzelfde als instemmen.',
+      'Je hoeft niet op de ander in te gaan omdat je vriendelijk of sociaal hoort te zijn.',
+      'Merk je dat je wegdrijft, laat je dan niet meevoeren in een gedachtegang.',
+      'Je hoeft niet te gaan puzzelen over waarom een ander om jouw verhaal heen praat of het verdraait.'];
+    var wel = ['Blijf rustig en bij jezelf, ook als het om je heen onrustig is.',
+      'Zeg van tevoren wat je nodig hebt. Ga zware gesprekken liever uit de weg.',
+      'Geef van tevoren aan hoeveel tijd je hebt. Laat het probleem achter en loop weg als dat nodig is.',
+      'Luister naar je gevoel, het zegt vaak iets wat klopt. Twijfel je? Leg het voor aan iemand die je vertrouwt.'];
+    show(
+      '<div class="done" data-state="ready">' +
+      '<div class="ci-card done-card"><p class="kicker">Bedankt voor het beantwoorden</p>' +
+      '<h1 class="q-title" tabindex="-1" data-focus>Dit is genoteerd.</h1>' +
+      '<p class="done-lead">Je antwoorden zijn alleen op dit apparaat bewaard en zijn er ook alleen terug te zien. Neem even de tijd om te voelen wat deze check-in bij je oproept.</p>' +
+      '<dl class="done-stats"><div><dt class="kicker">Belasting</dt><dd>' + fmt1(sc.belasting) + '</dd></div>' +
+      '<div><dt class="kicker">Draagkracht</dt><dd>' + fmt1(sc.draagkracht) + '</dd></div>' +
+      '<div><dt class="kicker">Signalen</dt><dd>' + sc.signalen + '</dd></div></dl></div>' +
+      '<div class="ci-card done-help"><div><p class="kicker">Helpende informatie: wat niet te doen</p><ul class="dots">' +
+      niet.map(function (t) { return li(t, 'dot-clay'); }).join('') + '</ul></div>' +
+      '<div><p class="kicker">Helpende informatie: wat wél te doen</p><ul class="dots">' +
+      wel.map(function (t) { return li(t, 'dot-sage'); }).join('') + '</ul></div></div>' +
+      '<div class="actions done-actions"><a class="btn btn-primary" href="overzicht.html">Naar je overzicht</a>' +
+      '<button type="button" class="btn btn-ghost" data-act="print">Bewaar als pdf</button>' +
+      '<a class="link-quiet" href="index.html">Terug naar de startpagina</a></div></div>');
   }
 
   /* ---------- antwoorden en navigatie ---------- */
@@ -271,6 +303,7 @@
       var it = flow[i];
       if (it && it.kind === 'question' && st.answers[it.id] != null) answers[it.id] = st.answers[it.id];
     });
+    st.finalAnswers = answers;
     if (Object.keys(answers).length) {
       S.addEntry({ id: S.uid(), ts: st.startedAt, n: st.ctx.n, answers: answers });
       st.saved = true;
@@ -331,6 +364,7 @@
       case 'next': go(false); break;
       case 'skip': go(true); break;
       case 'back': back(); break;
+      case 'print': window.print(); break;
     }
   });
 
