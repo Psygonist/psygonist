@@ -16,7 +16,7 @@
   /* ---------- hulpfuncties ---------- */
 
   function multiline(text) { return String(text).split('\n').map(V.inline).join('<br>'); }
-  function sigOf(f) { return f.map(function (it) { return it.kind === 'question' ? it.id : '#'; }).join('|'); }
+  function sigOf(f) { return 'v2:' + f.map(function (it) { return it.kind === 'question' ? it.id : '#'; }).join('|'); }
   function isBirthYearQuestion(q) {
     return !!q && q.type === 'open' && String(q.id).trim().toLowerCase() === 'geboortejaar';
   }
@@ -31,10 +31,13 @@
     var banner = S.available() ? '' :
       '<p class="ci-banner" role="alert">Je browser laat hier geen opslag toe (bijvoorbeeld in een privévenster). ' +
       'Je kunt de check-in invullen, maar er wordt niets bewaard nadat je de pagina verlaat.</p>';
+    var restored = (st && st.restored && !st.committed) ?
+      '<div class="ci-restored"><span>We hebben je eerdere antwoorden hersteld.</span>' +
+      '<button type="button" data-act="restart">Opnieuw beginnen</button></div>' : '';
     var foot = S.available() ?
       '<p class="ci-foot">Je antwoorden worden automatisch bewaard. Je kunt altijd stoppen en later verdergaan.</p>' : '';
     return '<div class="ci-top"><div class="ci-meta"><p class="kicker">' + esc(kicker) + '</p><p class="small muted">' +
-      esc(right || '') + '</p></div>' + bar + '</div>' + banner + '<div class="ci-card">' + inner + '</div>' + foot;
+      esc(right || '') + '</p></div>' + bar + '</div>' + banner + restored + '<div class="ci-card">' + inner + '</div>' + foot;
   }
 
   function show(html) {
@@ -68,11 +71,35 @@
   function route() {
     if (doc.consent && !S.consent()) return showConsent();
     var d = S.draft();
-    if (d && validDraft(d)) return showResume(d);
+    if (d) {
+      if (validDraft(d)) return resume(d);
+      S.clearDraft();
+    }
     startNew();
   }
 
   /* ---------- toestemming ---------- */
+
+  /* Inleiding, kader met de punten onder de tussenkop, en de slotzin klein eronder. */
+  function consentBody(blocks) {
+    var h = -1;
+    blocks.forEach(function (b, i) { if (h < 0 && b.t === 'h3') h = i; });
+    if (h < 0) return V.renderBlocks(blocks);
+    var intro = blocks.slice(0, h).map(function (b) {
+      return b.t === 'ul' ? b.items.map(function (t) { return '<p class="consent-intro">' + V.inline(t) + '</p>'; }).join('') : V.renderBlocks([b]);
+    }).join('');
+    var rest = blocks.slice(h + 1);
+    var last = rest.length && rest[rest.length - 1].t === 'p' ? rest.pop() : null;
+    var points = [];
+    rest.forEach(function (b) {
+      if (b.t === 'p') b.lines.forEach(function (l) { points.push(l); });
+      else if (b.t === 'ul') b.items.forEach(function (l) { points.push(l); });
+    });
+    return intro +
+      '<div class="consent-box"><p class="kicker">' + V.inline(blocks[h].text) + '</p><ul>' +
+      points.map(function (t) { return '<li>' + V.inline(t) + '</li>'; }).join('') + '</ul></div>' +
+      (last ? '<p class="consent-note">' + last.lines.map(V.inline).join('<br>') + '</p>' : '');
+  }
 
   function showConsent() {
     var c = doc.consent;
@@ -82,10 +109,13 @@
     var accept = labels[acceptIdx];
     var declines = labels.filter(function (_, i) { return i !== acceptIdx; });
     var inner = '<div class="consent"><h1 class="q-title" tabindex="-1" data-focus>' + V.inline(c.title || 'Voordat je begint') + '</h1>' +
-      V.renderBlocks(c.blocks) + '</div>' +
+      consentBody(c.blocks) + '</div>' +
       '<div class="actions"><button class="btn btn-primary" data-act="accept">' + esc(accept) + '</button>' +
       declines.map(function (l) { return '<button class="btn btn-ghost" data-act="decline">' + esc(l) + '</button>'; }).join('') + '</div>';
-    show(shell('Vooraf', '', null, inner));
+    // Toestemming hoort bij deel 1 ("Vooraf"); het aantal delen volgt uit de eerste check-in.
+    var P = partsOf(V.buildFlow(doc, { n: 1, first: true, halfway: false }));
+    if (P.pre) show(shell('Vooraf', 'Deel 1 van ' + P.total, Math.round(50 / P.total), inner));
+    else show(shell('Vooraf', '', null, inner));
   }
 
   function showDeclined() {
@@ -117,7 +147,7 @@
       show(shell('Check-in', '', null, '<h1 class="q-title" tabindex="-1" data-focus>Er zijn geen vragen gevonden.</h1>'));
       return;
     }
-    st = { ctx: ctx, idx: V.normalize(flow, 0), history: [], answers: {}, startedAt: new Date().toISOString(), committed: false, saved: false, sig: sigOf(flow) };
+    st = { ctx: ctx, idx: 0, history: [], answers: {}, startedAt: new Date().toISOString(), committed: false, saved: false, sig: sigOf(flow) };
     renderItem();
   }
 
@@ -127,31 +157,44 @@
     return d.sig === sigOf(f) && d.idx >= 0 && d.idx < f.length;
   }
 
-  function showResume(d) {
-    show(shell('Check-in', '', null,
-      '<h1 class="q-title" tabindex="-1" data-focus>Je was een check-in begonnen.</h1>' +
-      '<div class="ci-body"><p>Wil je verdergaan waar je was gebleven?</p></div>' +
-      '<div class="actions"><button class="btn btn-primary" data-act="resume">Verdergaan</button>' +
-      '<button class="btn btn-ghost" data-act="restart">Opnieuw beginnen</button></div>'));
-    root._draft = d;
-  }
-
   function resume(d) {
     flow = V.buildFlow(doc, d.ctx);
-    st = { ctx: d.ctx, idx: d.idx, history: d.history, answers: d.answers || {}, startedAt: d.startedAt, committed: false, saved: false, sig: d.sig };
+    st = { ctx: d.ctx, idx: d.idx, history: d.history, answers: d.answers || {}, startedAt: d.startedAt, committed: false, saved: false, sig: d.sig, restored: true };
     renderItem();
   }
 
   /* ---------- schermen ---------- */
 
+  /* Delen: "Vooraf" (alleen bij de eerste check-in), de delen uit de vragenlijst en "Afsluiting". */
+  function isStart(it) { return !!(it.trigger && it.trigger.type === 'start'); }
+
+  function partsOf(list) {
+    var hasPre = list.some(isStart), cur = 0, seen = false, num = [];
+    list.forEach(function (it, k) {
+      if (isStart(it)) { num.push(1); return; }
+      var boundary = it.kind === 'instruction' && V.hasQuestionFrom(list, k + 1);
+      if (!seen) { cur = hasPre ? 2 : 1; seen = true; } else if (boundary) cur++;
+      num.push(V.hasQuestionFrom(list, k) ? cur : 0);
+    });
+    var total = cur + 1;
+    num = num.map(function (n) { return n === 0 ? total : n; });
+    return { num: num, total: total, pre: hasPre, content: cur - (hasPre ? 1 : 0) };
+  }
+
   function renderItem() {
     var it = flow[st.idx];
-    var closing = !V.hasQuestionFrom(flow, st.idx);
-    var pct = Math.max(3, Math.min(100, Math.round(100 * st.idx / flow.length)));
-    var part = V.partInfo(flow, st.idx);
+    var P = partsOf(flow);
+    var cur = P.num[st.idx];
     var names = window.PsyScores.PART_NAMES;
-    var kicker = closing ? 'Afsluiting' : (part.total === names.length ? names[part.current - 1] : 'Check-in');
-    var right = closing ? '' : 'Deel ' + part.current + ' van ' + part.total;
+    var kicker;
+    if (cur === P.total) kicker = 'Afsluiting';
+    else if (P.pre && cur === 1) kicker = 'Vooraf';
+    else kicker = P.content === names.length ? names[cur - (P.pre ? 2 : 1)] : 'Check-in';
+    var first = -1, count = 0;
+    P.num.forEach(function (n, k) { if (n === cur) { if (first < 0) first = k; count++; } });
+    var frac = count > 1 ? (st.idx - first) / count : 0;
+    var pct = Math.max(3, Math.min(100, Math.round(100 * (cur - 0.5 + 0.5 * frac) / P.total)));
+    var right = 'Deel ' + cur + ' van ' + P.total;
     show(shell(kicker, right, pct, it.kind === 'question' ? questionHtml(it) : instructionHtml(it)));
   }
 
@@ -161,24 +204,29 @@
 
   function instructionHtml(it) {
     var last = st.idx === flow.length - 1;
-    return '<div class="ci-body" tabindex="-1" data-focus>' + V.renderBlocks(it.blocks) + '</div>' +
+    var blocks = it.blocks, head = '', rest = '';
+    if (blocks.length && blocks[0].t === 'p') {
+      head = '<h1 class="q-title" tabindex="-1" data-focus>' + V.inline(blocks[0].lines[0]) + '</h1>';
+      rest = blocks[0].lines.slice(1).map(function (l) { return '<p>' + V.inline(l) + '</p>'; }).join('') + V.renderBlocks(blocks.slice(1));
+    } else rest = V.renderBlocks(blocks);
+    return head + (rest ? '<div class="ci-body"' + (head ? '' : ' tabindex="-1" data-focus') + '>' + rest + '</div>' : '') +
       '<div class="actions">' + backButton() + '<span class="spacer"></span>' +
       '<button class="btn btn-primary" data-act="next">' + (last ? 'Klaar' : 'Verder <span class="arrow">→</span>') + '</button></div>';
   }
 
   function questionHtml(q) {
     var cur = st.answers[q.id];
-    var notes = V.attachedNotes(flow, st.idx).map(function (n) {
-      return '<div class="note">' + V.renderBlocks(n.blocks) + '</div>';
-    }).join('');
-    var html = notes + '<h1 class="q-title" tabindex="-1" data-focus>' + multiline(q.prompt) + '</h1>';
+    var lines = String(q.prompt).split('\n');
+    var title = lines.pop();
+    var html = (lines.length ? '<p class="q-eyebrow">' + multiline(lines.join('\n')) + '</p>' : '') +
+      '<h1 class="q-title" tabindex="-1" data-focus>' + V.inline(title) + '</h1>';
     if (q.multi) html += '<p class="q-hint">Meerdere keuzes mogelijk</p>';
 
     if (q.type === 'choice') html += choiceHtml(q, cur);
     else if (q.type === 'scale') html += scaleHtml(q, cur);
     else if (isBirthYearQuestion(q)) {
       var birthError = cur && !validBirthYear(cur) ? '' : ' hidden';
-      html += '<input class="field input-field" id="ta" type="text" inputmode="numeric" autocomplete="bday-year" placeholder="Bijv. 1990" pattern="[0-9]{4}" aria-label="' + esc(q.prompt) + '" aria-describedby="birth-year-error" value="' + esc(cur || '') + '">' +
+      html += '<input class="field input-field" id="ta" type="text" inputmode="numeric" autocomplete="bday-year" placeholder="Bijv. 1990" pattern="[0-9]{4}" aria-label="' + esc(title) + '" aria-describedby="birth-year-error" value="' + esc(cur || '') + '">' +
         '<p class="field-error" id="birth-year-error"' + birthError + '>Vul een geboortejaar van precies vier cijfers in, bijvoorbeeld 1990.</p>';
     } else html += '<textarea class="field" id="ta" rows="5" aria-label="' + esc(q.prompt) + '">' + esc(cur || '') + '</textarea>';
 
@@ -191,7 +239,8 @@
 
   function choiceHtml(q, cur) {
     var type = q.multi ? 'checkbox' : 'radio';
-    var cls = q.multi ? 'chips' : 'choices' + (q.options.length > 6 ? ' cols' : '');
+    var yn = !q.multi && q.options.length === 2 && q.options.every(function (o) { return /^(ja|nee)$/i.test(o.label.trim()); });
+    var cls = q.multi ? 'chips' : 'choices' + (yn ? ' yesno' : (q.options.length > 6 ? ' cols' : ''));
     return '<fieldset class="' + cls + '"><legend class="visually-hidden">' + esc(q.prompt) + '</legend>' +
       q.options.map(function (o, i) {
         var on = q.multi ? (Array.isArray(cur) && cur.indexOf(o.label) > -1) : cur === o.label;
@@ -360,7 +409,6 @@
     switch (b.getAttribute('data-act')) {
       case 'accept': S.setConsent({ ts: new Date().toISOString() }); route(); break;
       case 'decline': showDeclined(); break;
-      case 'resume': resume(root._draft); break;
       case 'restart': S.clearDraft(); startNew(); break;
       case 'next': go(false); break;
       case 'skip': go(true); break;

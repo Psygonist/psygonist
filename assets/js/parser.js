@@ -287,16 +287,13 @@
     return -1;
   }
 
-  // Een gekoppelde instructie (⎜) krijgt geen eigen scherm als er een vraag op volgt.
+  // Ook een instructie met ⎜ krijgt een eigen scherm (zo toont de oorspronkelijke app het ook).
   function normalize(flow, i) {
-    while (i < flow.length - 1 && flow[i].kind === 'instruction' && flow[i].attach) i++;
     return i;
   }
 
-  function attachedNotes(flow, i) {
-    var notes = [];
-    for (var k = i - 1; k >= 0 && flow[k].kind === 'instruction' && flow[k].attach; k--) notes.unshift(flow[k]);
-    return notes;
+  function attachedNotes() {
+    return [];
   }
 
   function hasQuestionFrom(flow, i) {

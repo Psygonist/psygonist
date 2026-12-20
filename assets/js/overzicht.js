@@ -62,7 +62,9 @@
         explorerSelect() + '<div id="explorer-out" aria-live="polite"></div></section>' +
       yesPanel() +
       '<section class="panel" aria-labelledby="h-data"><h2 id="h-data">Je gegevens</h2>' +
-        '<p class="sub">Je antwoorden staan alleen in deze browser, op dit apparaat. Open een check-in in de lijst hierboven en kies ‘Bewaar als pdf’ om hem te bewaren of mee te nemen naar een gesprek.</p></section>';
+        '<p class="sub">Je antwoorden staan alleen in deze browser, op dit apparaat. Je kunt ze downloaden om te bewaren of mee te nemen naar een gesprek.</p>' +
+        '<div class="tools"><button class="btn btn-ghost btn-sm" data-act="json">Download als JSON</button>' +
+        '<button class="btn btn-ghost btn-sm" data-act="csv">Download als CSV (Excel)</button></div></section>';
     shown = Math.min(shown || PAGE, entries.length);
     drawLog();
     drawExplorer(document.getElementById('sel').value);
