@@ -130,7 +130,7 @@ Heb je een powernap gedaan of ga je dit nog doen?
 
 !Question
 NaarBuiten
-Ben je op tijd even naar buiten gegaan om te wandelen?
+Ben je op tijd even naar buiten gegaan om te wandelen of ga je nog?
 >>> Ja
 >>> Nee
 
