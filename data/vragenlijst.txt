@@ -115,20 +115,20 @@ Heb je het gevoel dat je vooruitgaat?
 >>> Nee
 
 
-!QuestionAtResponse:1
+!Question
 Slaapduur
 Hoeveel uur heb je vannacht ongeveer geslapen?
 0 --- 16
 
 
-!QuestionAtResponse:2
+!Question
 Middagslaap
 Heb je een powernap gedaan of ga je dit nog doen?
 >>> Ja
 >>> Nee
 
 
-!QuestionAtResponse:3
+!Question
 NaarBuiten
 Ben je op tijd even naar buiten gegaan om te wandelen?
 >>> Ja
