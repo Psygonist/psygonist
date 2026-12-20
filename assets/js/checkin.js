@@ -230,9 +230,8 @@
         '<p class="field-error" id="birth-year-error"' + birthError + '>Vul een geboortejaar van precies vier cijfers in, bijvoorbeeld 1990.</p>';
     } else html += '<textarea class="field" id="ta" rows="5" aria-label="' + esc(q.prompt) + '">' + esc(cur || '') + '</textarea>';
 
-    var skip = q.type === 'open' ? '' : '<button class="btn btn-ghost" data-act="skip">Overslaan</button>';
     var nextLabel = q.type === 'open' && !(cur && String(cur).trim()) ? 'Overslaan' : 'Verder <span class="arrow">→</span>';
-    html += '<div class="actions">' + backButton() + '<span class="spacer"></span>' + skip +
+    html += '<div class="actions">' + backButton() + '<span class="spacer"></span>' +
       '<button class="btn btn-primary" id="nextBtn" data-act="next"' + (canNext(q) ? '' : ' disabled') + '>' + nextLabel + '</button></div>';
     return html;
   }
