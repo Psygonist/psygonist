@@ -226,11 +226,11 @@
     else if (q.type === 'scale') html += scaleHtml(q, cur);
     else if (isBirthYearQuestion(q)) {
       var birthError = cur && !validBirthYear(cur) ? '' : ' hidden';
-      html += '<input class="field input-field" id="ta" type="text" inputmode="numeric" autocomplete="bday-year" placeholder="Bijv. 1990" pattern="[0-9]{4}" aria-label="' + esc(title) + '" aria-describedby="birth-year-error" value="' + esc(cur || '') + '">' +
+      html += '<input class="field input-field" id="ta" type="text" inputmode="numeric" autocomplete="bday-year" placeholder="Bijv. 1990" pattern="[0-9]{4}" required aria-label="' + esc(title) + '" aria-describedby="birth-year-error" value="' + esc(cur || '') + '">' +
         '<p class="field-error" id="birth-year-error"' + birthError + '>Vul een geboortejaar van precies vier cijfers in, bijvoorbeeld 1990.</p>';
     } else html += '<textarea class="field" id="ta" rows="5" aria-label="' + esc(q.prompt) + '">' + esc(cur || '') + '</textarea>';
 
-    var nextLabel = q.type === 'open' && !(cur && String(cur).trim()) ? 'Overslaan' : 'Verder <span class="arrow">→</span>';
+    var nextLabel = q.type === 'open' && !isBirthYearQuestion(q) && !(cur && String(cur).trim()) ? 'Overslaan' : 'Verder <span class="arrow">→</span>';
     html += '<div class="actions">' + backButton() + '<span class="spacer"></span>' +
       '<button class="btn btn-primary" id="nextBtn" data-act="next"' + (canNext(q) ? '' : ' disabled') + '>' + nextLabel + '</button></div>';
     return html;
@@ -309,7 +309,7 @@
   function canNext(q) {
     if (isBirthYearQuestion(q)) {
       var birthValue = st.answers[q.id];
-      return birthValue == null || validBirthYear(birthValue);
+      return validBirthYear(birthValue);
     }
     if (q.type === 'open') return true;
     var a = st.answers[q.id];
@@ -334,7 +334,7 @@
     }
     if (btn) {
       btn.disabled = !canNext(q);
-      if (q.type === 'open') btn.innerHTML = (typeof v === 'string' && v.trim()) ? 'Verder <span class="arrow">→</span>' : 'Overslaan';
+      if (q.type === 'open' && !isBirthYearQuestion(q)) btn.innerHTML = (typeof v === 'string' && v.trim()) ? 'Verder <span class="arrow">→</span>' : 'Overslaan';
     }
     saveDraft();
   }
