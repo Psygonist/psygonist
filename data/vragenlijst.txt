@@ -94,6 +94,12 @@ Door op **Accepteren** te drukken, laat je weten dat je dit hebt gelezen en dat 
 >>> Accepteren
 
 
+!InstructionAtStart
+Voordat je begint
+De volgende vraag is eenmalig.
+Klik op de knop Verder.
+
+
 !QuestionAtStart
 Geboortejaar
 De volgende vraag is eenmalig.
