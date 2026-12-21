@@ -127,7 +127,6 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .nav a.nav-cta { background: hsl(var(--clay-deep)); color: hsl(var(--accent-foreground)); font-weight: 500; margin-left: .25rem; padding-inline: 1rem; }
 .nav a.nav-cta:hover { background: hsl(var(--clay-darker)); }
 @media (max-width: 30rem) {
-  .brand svg { display: none; }
   .brand-name { font-size: 1.2rem; }
   .nav a { padding: .45rem .5rem; font-size: .8125rem; }
   .nav a.nav-cta { padding-inline: .8rem; }
