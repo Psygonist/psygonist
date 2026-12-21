@@ -261,15 +261,16 @@ button, input, textarea, select { font: inherit; color: inherit; }
   border: 1px solid hsl(var(--border)); border-radius: 1rem; background: hsl(var(--card));
   line-height: 1.35; transition: background-color .15s, border-color .15s;
 }
+.choices .choice > span { justify-content: center; border-radius: 999px; }
 .choice > span::before {
   content: ""; flex: none; width: 1.15rem; height: 1.15rem; border-radius: 50%;
   border: 1.5px solid hsl(var(--pine) / .4); background: transparent center / .8rem no-repeat;
   transition: background-color .15s, border-color .15s;
 }
-.choices.yesno .choice > span::before { display: none; }
+.choices .choice > span::before { display: none; }
 .choice.multi > span::before { border-radius: .3rem; }
-.choice:hover > span { background: hsl(var(--sand)); }
-.choice input:checked + span { border-color: hsl(var(--clay-deep)); background: hsl(var(--clay) / .1); }
+.choice:hover > span { border-color: hsl(var(--clay) / .5); background: hsl(var(--sand)); }
+.choice input:checked + span { border-color: hsl(var(--clay-deep)); background: hsl(var(--clay-deep)); color: hsl(var(--accent-foreground)); }
 .choice input:checked + span::before { border-color: hsl(var(--clay-deep)); background-color: hsl(var(--clay-deep)); box-shadow: inset 0 0 0 3px hsl(var(--card)); }
 .choice.multi input:checked + span::before {
   box-shadow: none;
