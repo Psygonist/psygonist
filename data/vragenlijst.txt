@@ -102,6 +102,7 @@ Wat is je geboortejaar?
 
 !InstructionAtStart
 Nu starten we met de echte vragenlijst.
+
 Antwoord gerust eerlijk, je bent helemaal anoniem. 
 
 
@@ -138,6 +139,7 @@ Ben je op tijd even naar buiten gegaan om te wandelen of ga je nog?
 
 !Instruction⎜
 Denk niet te lang over de volgende stellingen.
+
 Kies het cijfer dat goed voelt: 1 is helemaal niet, 7 is heel erg.
 
 
@@ -258,6 +260,7 @@ Niet --- Heel erg
 
 !Instruction⎜
 Denk niet te lang over de volgende vragen.
+
 Tik gewoon het eerste antwoord dat goed voelt.
 Je mag meerdere antwoorden aantikken als meer dingen passen.
 
@@ -360,6 +363,7 @@ Niet --- Heel erg
 
 !Instruction⎜
 Nu volgen een aantal situaties waarin het lastig kan zijn om bij jezelf te blijven: waar houd jij op en waar begint de ander?
+
 Antwoord rustig met ja of nee. Bij ja vragen we kort door, een paar woorden is genoeg.
 Luister naar je gevoel. Overslaan of stoppen mag altijd.
 

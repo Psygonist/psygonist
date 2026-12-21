@@ -431,6 +431,7 @@ ul.log .row-actions { margin-top: 1.5rem; }
 .done { max-width: 42rem; margin-inline: auto; }
 .done-card { padding: 2.5rem 1.5rem; }
 @media (min-width: 40rem) { .done-card { padding: 2.5rem; } }
+.done-card .kicker + .q-title { margin-top: 1rem; }
 .done-lead { margin-top: 1rem; line-height: 1.7; color: hsl(var(--pine-soft)); }
 .done-stats { margin: 2rem 0 0; display: grid; gap: 1rem; }
 @media (min-width: 40rem) { .done-stats { grid-template-columns: repeat(3, 1fr); } }
