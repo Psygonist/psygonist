@@ -266,6 +266,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   border: 1.5px solid hsl(var(--pine) / .4); background: transparent center / .8rem no-repeat;
   transition: background-color .15s, border-color .15s;
 }
+.choices.yesno .choice > span::before { display: none; }
 .choice.multi > span::before { border-radius: .3rem; }
 .choice:hover > span { background: hsl(var(--sand)); }
 .choice input:checked + span { border-color: hsl(var(--clay-deep)); background: hsl(var(--clay) / .1); }
