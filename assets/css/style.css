@@ -251,6 +251,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .ci-body h3 { margin-top: 1.75rem; font-size: 1.15rem; }
 
 .choices { margin: 1.75rem 0 0; padding: 0; border: 0; min-width: 0; display: grid; gap: .6rem; }
+.choices.yesno { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 40rem) { .choices.cols { grid-template-columns: 1fr 1fr; } }
 .choice { position: relative; display: block; }
 .choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
