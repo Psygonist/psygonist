@@ -6,6 +6,7 @@
   var fTime = new Intl.DateTimeFormat('nl-NL', { hour: '2-digit', minute: '2-digit' });
 
   function humanize(id) {
+    if (id === 'MomentGewenst') return 'Moment kwam goed uit';
     var t = id.replace(/-/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
     return t.charAt(0).toUpperCase() + t.slice(1);
   }
