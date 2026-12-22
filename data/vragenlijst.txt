@@ -123,7 +123,7 @@ Hoeveel uur heb je vannacht ongeveer geslapen?
 
 !Question
 Middagslaap
-Heb je vandaag een kort slaapje (powernap) gedaan, of ga je dat nog doen?
+Heb je vanmiddag een kort slaapje (powernap) gedaan, of ga je dat nog doen?
 >>> Ja
 >>> Nee
 
