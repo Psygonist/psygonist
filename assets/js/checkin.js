@@ -239,11 +239,12 @@
   function choiceHtml(q, cur) {
     var type = q.multi ? 'checkbox' : 'radio';
     var yn = !q.multi && q.options.length === 2 && q.options.every(function (o) { return /^(ja|nee)$/i.test(o.label.trim()); });
-    var cls = q.multi ? 'chips' : 'choices' + (yn ? ' yesno' : (q.options.length > 6 ? ' cols' : ''));
+    var chips = q.multi || q.singleChoice;
+    var cls = chips ? 'chips' : 'choices' + (yn ? ' yesno' : (q.options.length > 6 ? ' cols' : ''));
     return '<fieldset class="' + cls + '"><legend class="visually-hidden">' + esc(q.prompt) + '</legend>' +
       q.options.map(function (o, i) {
         var on = q.multi ? (Array.isArray(cur) && cur.indexOf(o.label) > -1) : cur === o.label;
-        return '<label class="' + (q.multi ? 'chip' : 'choice') + '"><input type="' + type + '" name="a" value="' + i + '"' + (on ? ' checked' : '') +
+        return '<label class="' + (chips ? 'chip' : 'choice') + '"><input type="' + type + '" name="a" value="' + i + '"' + (on ? ' checked' : '') +
           '><span>' + esc(o.label) + '</span></label>';
       }).join('') + '</fieldset>';
   }

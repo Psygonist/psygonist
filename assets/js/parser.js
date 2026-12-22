@@ -146,6 +146,7 @@
     q.type = q.options.length ? 'choice' : q.scale ? 'scale' : 'open';
     if (!q.prompt) warnings.push('Vraag "' + q.id + '" heeft geen vraagtekst');
     if (q.scale && q.scale.min >= q.scale.max) warnings.push('Vraag "' + q.id + '": schaal loopt niet op');
+    q.singleChoice = selection === 'single';
     q.multi = selection !== 'single' &&
       q.type === 'choice' &&
       q.options.length >= MULTI_MIN_OPTIONS &&
