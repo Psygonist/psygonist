@@ -11,7 +11,7 @@
  *                                gewone alinea's, >>> knoppen
  *   !Instruction                 los instructiescherm
  *   !Instruction⎜                instructie die boven de eerstvolgende vraag blijft staan
- *   !Question                    vraag: regel 1 = naam, daarna de vraagtekst, daarna
+ *   !Question[:single]           vraag: regel 1 = naam, daarna de vraagtekst, daarna
  *                                  >>> optie [--> Doelvraag]   keuzevraag, met optionele sprong
  *                                  1 --- 7  (+ "Min --- Max")  schaalvraag
  *                                  (niets)                      open vraag
@@ -26,8 +26,8 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  // Keuzevragen met minimaal zoveel opties (en zonder sprong) mogen meerdere antwoorden krijgen.
-  // De opmaaktaal kent hier geen eigen markering voor; pas dit getal aan als je dat anders wilt.
+  // Zonder expliciete markering gelden keuzevragen met minimaal zoveel opties
+  // (en zonder sprong) als meerkeuzevragen.
   var MULTI_MIN_OPTIONS = 5;
 
   var HEADER_FULL = /^!\s*([A-Za-z]+)\s*([\u239C\u23D0\u23DC|])?\s*(?::\s*(\S+))?\s*$/;
@@ -116,7 +116,7 @@
 
   /* ---------- vragen ---------- */
 
-  function parseQuestion(lines, warnings, label) {
+  function parseQuestion(lines, warnings, label, selection) {
     var ls = lines.map(function (l) { return l.replace(/\s+$/, ''); }).filter(function (l) { return l.trim() !== ''; });
     if (!ls.length) { warnings.push(label + ': lege vraag'); return null; }
     var q = { kind: 'question', id: ls[0].trim(), prompt: '', type: 'open', options: [], scale: null };
@@ -146,7 +146,10 @@
     q.type = q.options.length ? 'choice' : q.scale ? 'scale' : 'open';
     if (!q.prompt) warnings.push('Vraag "' + q.id + '" heeft geen vraagtekst');
     if (q.scale && q.scale.min >= q.scale.max) warnings.push('Vraag "' + q.id + '": schaal loopt niet op');
-    q.multi = q.type === 'choice' && q.options.length >= MULTI_MIN_OPTIONS && !q.options.some(function (o) { return o.target; });
+    q.multi = selection !== 'single' &&
+      q.type === 'choice' &&
+      q.options.length >= MULTI_MIN_OPTIONS &&
+      !q.options.some(function (o) { return o.target; });
     return q;
   }
 
@@ -245,7 +248,7 @@
       if (m[1] === 'Instruction') {
         doc.items.push({ kind: 'instruction', trigger: trigger, attach: b.attach, blocks: parseRich(b.lines) });
       } else {
-        var q = parseQuestion(b.lines, warnings, label);
+        var q = parseQuestion(b.lines, warnings, label, b.arg);
         if (q) { q.trigger = trigger; doc.items.push(q); }
       }
     });

@@ -307,7 +307,7 @@ BezigheidOngewenst-Open
 Wat zou je dan liever doen?
 
 
-!Question
+!Question:single
 Plaats
 Waar ben je?
 >>> thuis
