@@ -1,7 +1,7 @@
 ﻿Psygonist - Supporting self-reliance and resilience 
 
 
-Deze webapplicatie is geheel vrijblijvend. Mogelijk krijgt de gebruiker beter inzicht in het dagelijks leven na het krijgen van een psychose. Ook kunnen desgewenst causale verbanden van zijn levenspatroon en psychische kwetsbaarheid naderhand worden bekeken, maar we gaan ervan uit dat in ieder geval het terugvalrisico verminderd door het benoemen van emoties/gevoelens waaraan snel voorbij geleefd kan worden door o.a. verkeerd vertaalde gewaarwordingen, verminderde energie, chronische stress, pijnonderdrukking door aandacht en inhibitie in het brein.
+Deze webapplicatie is geheel vrijblijvend. Mogelijk krijgt de gebruiker beter inzicht in het dagelijks leven na het krijgen van een psychose. Ook kunnen desgewenst causale verbanden van zijn levenspatroon en psychische kwetsbaarheid naderhand worden bekeken, maar we gaan ervan uit dat in ieder geval het terugvalrisico vermindert door het benoemen van emoties/gevoelens waaraan snel voorbij geleefd kan worden door o.a. verkeerd vertaalde gewaarwordingen, verminderde energie, chronische stress, pijnonderdrukking door aandacht en inhibitie in het brein.
 
 
 ~BEGIN
@@ -15,7 +15,7 @@ callsPerWeek:
 1
 
 
-minimalResponsesPerWeek
+minimalResponsesPerWeek:
 1
 
 
@@ -137,7 +137,7 @@ Ben je op tijd even naar buiten gegaan om te wandelen, of ga je dat nog doen?
 
 
 
-!Instruction⎜
+!Instruction
 Denk niet te lang na over de volgende zinnen.
 
 Kies het cijfer dat goed voelt: 1 is helemaal niet, 7 is heel erg.
@@ -152,7 +152,7 @@ Niet --- Heel erg
 
 !Question
 GeprikkeldeOgen
-Ik voel dat mijn ogen wat geprikkeld aanvoelen.
+Mijn ogen voelen wat geprikkeld.
 1 --- 7
 Niet --- Heel erg
 
@@ -361,7 +361,7 @@ Door deze check-in vragen ga ik iets anders aanpakken.
 Niet --- Heel erg
 
 
-!Instruction⎜
+!Instruction
 Nu komen er een paar situaties waarin het moeilijk kan zijn om bij jezelf te blijven. Waar houd jij op en waar begint de ander?
 
 Antwoord rustig met ja of nee. Zeg je ja? Dan vragen we nog even door. Een paar woorden is genoeg. Luister naar je gevoel. Je mag altijd een vraag overslaan of stoppen.
