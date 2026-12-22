@@ -96,21 +96,21 @@ Door op **Accepteren** te drukken, laat je weten dat je dit hebt gelezen en dat 
 
 !QuestionAtStart
 Geboortejaar
-De volgende vraag is eenmalig.
+De volgende vraag krijg je maar 1 keer.
 Wat is je geboortejaar?
 
 
 !InstructionAtStart
 Nu starten we met de echte vragenlijst.
 
-Antwoord gerust eerlijk, je bent helemaal anoniem. 
+Antwoord gerust eerlijk. Je bent helemaal anoniem.
 
 
 
 
 !Question
 Vooruitgang
-Heb je het gevoel dat je vooruitgaat?
+Heb je het gevoel dat het beter met je gaat?
 >>> Ja
 >>> Nee
 
@@ -123,14 +123,14 @@ Hoeveel uur heb je vannacht ongeveer geslapen?
 
 !Question
 Middagslaap
-Heb je een powernap gedaan of ga je dit nog doen?
+Heb je vandaag een kort slaapje (powernap) gedaan, of ga je dat nog doen?
 >>> Ja
 >>> Nee
 
 
 !Question
 NaarBuiten
-Ben je op tijd even naar buiten gegaan om te wandelen of ga je nog?
+Ben je op tijd even naar buiten gegaan om te wandelen, of ga je dat nog doen?
 >>> Ja
 >>> Nee
 
@@ -138,21 +138,21 @@ Ben je op tijd even naar buiten gegaan om te wandelen of ga je nog?
 
 
 !Instruction⎜
-Denk niet te lang over de volgende stellingen.
+Denk niet te lang na over de volgende zinnen.
 
 Kies het cijfer dat goed voelt: 1 is helemaal niet, 7 is heel erg.
 
 
 !Question
 Spanningshoofdpijn
-Mijn hoofd voelt strak of gespannen (spanningshoofdpijn).
+Mijn hoofd voelt strak of gespannen (hoofdpijn door spanning).
 1 --- 7
 Niet --- Heel erg
 
 
 !Question
-WazigeOgen
-Mijn ogen staan wazig.
+GeprikkeldeOgen
+Ik voel dat mijn ogen wat geprikkeld aanvoelen.
 1 --- 7
 Niet --- Heel erg
 
@@ -166,35 +166,35 @@ Niet --- Heel erg
 
 !Question
 OngewoonMoe
-Ik word ongewoon moe van prikkels. Het komt net op of ik voel het aankomen.
+Ik word sneller moe dan normaal van geluiden, beelden en drukte.
 1 --- 7
 Niet --- Heel erg
 
 
 !Question
 Afwezig
-Ik voel me ver weg van mijn omgeving.
+Het voelt alsof ik ver weg ben van alles om mij heen.
 1 --- 7
 Niet --- Heel erg
 
 
 !Question
 Omgevingsbewust
-Ik kan goed volgen wat er om me heen gebeurt.
+Ik kan goed volgen wat er om mij heen gebeurt.
 1 --- 7
 Niet --- Heel erg
 
 
 !Question
 Meelevend
-Ik heb nog genoeg oog voor de mensen waarmee ik in direct contact sta (thuis).
+Ik heb nog genoeg aandacht voor de mensen om mij heen (thuis).
 1 --- 7
 Niet --- Heel erg
 
 
 !Question
-Prikkelgevoelig
-Mijn gevoeligheid voor prikkels valt me zwaar.
+Prikkelgevoeligheid
+Ik heb er veel last van dat ik gevoelig ben voor prikkels.
 1 --- 7
 Niet --- Heel erg
 
@@ -212,34 +212,34 @@ Welke gevoelens zijn nu het sterkst?
 >>> gelukkig
 >>> schuldig
 >>> gekwetst
->>> onheus behandeld
+>>> niet eerlijk behandeld
 >>> piekerend
 
 
 !Question
 GoedGevoel
-Over het geheel genomen voel ik me nu goed.
+Alles bij elkaar voel ik me nu goed.
 1 --- 7
 Niet --- Heel erg
 
 
 !Question
 Achterdocht
-Ik voel me achterdochtig.
+Ik ben wantrouwig: ik denk dat anderen iets slechts van plan zijn.
 1 --- 7
 Niet --- Heel erg
 
 
 !Question
 BelemmerendeGedachten
-Mijn gedachten staan me in de weg bij wat ik wil doen.
+Door mijn gedachten lukt het niet goed om te doen wat ik wil doen.
 1 --- 7
 Niet --- Heel erg
 
 
 !Question
-Combinatiegedachte
-Ik verbind veel dingen op een betekenisvolle manier met elkaar.
+Combinatiegedachte (verbanden)
+Ik zie veel verbanden tussen dingen, en die voelen belangrijk.
 1 --- 7
 Niet --- Heel erg
 
@@ -253,31 +253,31 @@ Niet --- Heel erg
 
 !Question
 DoordravendeGedachten
-Mijn gedachten draven door.
+Mijn gedachten gaan maar door en ik kan ze moeilijk stoppen.
 1 --- 7
 Niet --- Heel erg
 
 
 !Instruction⎜
-Denk niet te lang over de volgende vragen.
+Denk niet te lang na over de volgende vragen.
 
-Tik gewoon het eerste antwoord dat goed voelt.
-Je mag meerdere antwoorden aantikken als meer dingen passen.
+Tik gewoon het eerste antwoord aan dat goed voelt.
+Je mag meer antwoorden kiezen als dat past.
 
 
 !Question
 Bezigheden
-Wat heb je de afgelopen vier uur gedaan?
+Wat heb je de afgelopen 4 uur gedaan?
 >>> slapen
 >>> rusten
 >>> huishouden
 >>> hardlopen
 >>> sporten
->>> hygiëne (wassen, verzorgen)
->>> ontspanning
+>>> hygiëne (wassen/verzorgen)
+>>> ontspannen
 >>> eten en drinken
->>> praten, in gesprek zijn
->>> een bijeenkomst
+>>> praten met iemand
+>>> naar een bijeenkomst
 >>> hobby
 >>> werken
 >>> school
@@ -312,11 +312,11 @@ Plaats
 Waar ben je?
 >>> thuis
 >>> bij iemand thuis
->>> werk of studie
->>> openbare plek
->>> bij hulpverlening
+>>> op werk of school
+>>> op een openbare plek
+>>> bij de hulpverlening
 >>> onderweg
->>> anders
+>>> ergens anders
 
 
 !Question
@@ -335,7 +335,7 @@ Met wie ben je?
 
 !Question
 GezelschapAangenaam
-Ik vind dit gezelschap of deze plek aangenaam.
+Ik vind het fijn om bij deze mensen of op deze plek te zijn.
 1 --- 7
 Niet --- Heel erg
 
@@ -349,22 +349,22 @@ Niet --- Heel erg
 
 !Question
 MomentGewenst
-Dit moment kwam me goed uit om in te vullen.
+Dit was een goed moment voor mij om de vragen in te vullen.
 1 --- 7
 Niet --- Heel erg
 
 
 !Question
 Aanpakverandering
-Ik ga door deze check-in iets anders aanpakken.
+Door deze check-in vragen ga ik iets anders aanpakken.
 1 --- 7
 Niet --- Heel erg
 
 
 !Instruction⎜
-Nu volgen een aantal situaties waarin het lastig kan zijn om bij jezelf te blijven: waar houd jij op en waar begint de ander?
+Nu komen er een paar situaties waarin het moeilijk kan zijn om bij jezelf te blijven. Waar houd jij op en waar begint de ander?
 
-Antwoord rustig met ja of nee. Bij ja vragen we kort door, een paar woorden is genoeg. Luister naar je gevoel. Overslaan of stoppen mag altijd.
+Antwoord rustig met ja of nee. Zeg je ja? Dan vragen we nog even door. Een paar woorden is genoeg. Luister naar je gevoel. Je mag altijd een vraag overslaan of stoppen.
 
 
 !Question
@@ -378,13 +378,13 @@ Ik heb te veel gedaan.
 WanneerGevoelTeveel
 Wanneer merkte je dit?
 >>> Meteen
->>> Erna
->>> Pas nu
+>>> Later
+>>> Nu pas
 
 
 !Question
 Teveel-Open
-Wat was het wat te veel werd?
+Wat werd te veel?
 
 
 !Question
@@ -394,11 +394,11 @@ Wat voelde je hierbij?
 >>> Afkeer
 >>> Onrust
 >>> Verward
->>> Vermoeid
->>> Opgelaten
+>>> Moe
+>>> Ongemakkelijk
 >>> Pijn
->>> Geërgerd
->>> Treurig
+>>> Geïrriteerd
+>>> Verdrietig
 >>> Machteloos
 >>> Gespannen
 >>> Kwaad
@@ -414,12 +414,12 @@ Wat had je op dat moment nodig?
 
 !Question
 TeveelGevoelImpact
-Wat deed dit met jou en met de ander, en waar liep het uiteindelijk op uit? Soms merk je dat pas later.
+Wat deed dit met jou en met de ander? En hoe liep het af? Soms merk je dat pas later.
 
 
 !Question
 TeDrukkeOmgeving
-Ik zat in een omgeving die te druk voor me was.
+Ik was op een plek die te druk voor mij was.
 >>> Ja
 >>> Nee --> Grensvervaging (verbreed denken)
 
@@ -428,8 +428,8 @@ Ik zat in een omgeving die te druk voor me was.
 WanneerGevoeldTeDrukkeOmgeving
 Wanneer merkte je dit?
 >>> Meteen
->>> Erna
->>> Pas nu
+>>> Later
+>>> Nu pas
 
 
 !Question
@@ -444,11 +444,11 @@ Wat voelde je hierbij?
 >>> Afkeer
 >>> Onrust
 >>> Verward
->>> Vermoeid
->>> Opgelaten
+>>> Moe
+>>> Ongemakkelijk
 >>> Pijn
->>> Geërgerd
->>> Treurig
+>>> Geïrriteerd
+>>> Verdrietig
 >>> Machteloos
 >>> Gespannen
 >>> Kwaad
@@ -464,12 +464,12 @@ Wat had je op dat moment nodig?
 
 !Question
 TeDrukkeOmgevingGevoelImpact
-Wat deed dit met jou en met de ander, en waar liep het uiteindelijk op uit? Soms merk je dat pas later.
+Wat deed dit met jou en met de ander? En hoe liep het af? Soms merk je dat pas later.
 
 
 !Question
 Grensvervaging (verbreed denken)
-Mijn denken werd te wijd. Dingen liepen in elkaar over en ik zag niet meer goed waar iets ophoudt, bij mij of bij een ander.
+Mijn denken werd te breed. Dingen liepen door elkaar. Ik zag niet meer goed waar iets ophoudt, bij mij of bij een ander.
 >>> Ja
 >>> Nee --> MeegaanInFlow
 
@@ -478,13 +478,13 @@ Mijn denken werd te wijd. Dingen liepen in elkaar over en ik zag niet meer goed 
 WanneerGrensvervaging
 Wanneer merkte je dit?
 >>> Meteen
->>> Erna
->>> Pas nu
+>>> Later
+>>> Nu pas
 
 
 !Question
 Grensvervaging-Open
-Wat liep in elkaar over, of ging voorbij een grens?
+Wat liep door elkaar, of ging over een grens?
 
 
 !Question
@@ -494,11 +494,11 @@ Wat voelde je hierbij? Soms voelt dit als: een pijn die je wegdrukt.
 >>> Afkeer
 >>> Onrust
 >>> Verward
->>> Vermoeid
->>> Opgelaten
+>>> Moe
+>>> Ongemakkelijk
 >>> Pijn
->>> Geërgerd
->>> Treurig
+>>> Geïrriteerd
+>>> Verdrietig
 >>> Machteloos
 >>> Gespannen
 >>> Kwaad
@@ -514,12 +514,12 @@ Wat had je op dat moment nodig?
 
 !Question
 GrensvervagingGevoelImpact
-Wat deed dit met jou en met de ander, en waar liep het uiteindelijk op uit? Soms merk je dat pas later.
+Wat deed dit met jou en met de ander? En hoe liep het af? Soms merk je dat pas later.
 
 
 !Question
 MeegaanInFlow
-Ik ging mee in de stroom van anderen en het werd wazig wat van mij was en wat van jou. Jij werd ik en ik werd jij.
+Ik ging mee in de mening van anderen en wist niet goed meer wat van mij was en wat van de ander. Jij werd ik en ik werd jij.
 >>> Ja
 >>> Nee --> OplossenVoorAnder
 
@@ -528,13 +528,13 @@ Ik ging mee in de stroom van anderen en het werd wazig wat van mij was en wat va
 WanneerMeegaanInFlow
 Wanneer merkte je dit?
 >>> Meteen
->>> Erna
->>> Pas nu
+>>> Later
+>>> Nu pas
 
 
 !Question
 MeegaanInFlow-Open
-Waar was niet meer duidelijk wat van jou was en wat van de ander?
+Waarbij was niet meer duidelijk wat van jou was en wat van de ander?
 
 
 !Question
@@ -544,11 +544,11 @@ Wat voelde je hierbij? Soms voelt dit als: doorzichtig.
 >>> Afkeer
 >>> Onrust
 >>> Verward
->>> Vermoeid
->>> Opgelaten
+>>> Moe
+>>> Ongemakkelijk
 >>> Pijn
->>> Geërgerd
->>> Treurig
+>>> Geïrriteerd
+>>> Verdrietig
 >>> Machteloos
 >>> Gespannen
 >>> Kwaad
@@ -564,12 +564,12 @@ Wat had je op dat moment nodig?
 
 !Question
 MeegaanInFlowGevoelImpact
-Wat deed dit met jou en met de ander, en waar liep het uiteindelijk op uit? Soms merk je dat pas later.
+Wat deed dit met jou en met de ander? En hoe liep het af? Soms merk je dat pas later.
 
 
 !Question
 OplossenVoorAnder
-Ik wilde iets voor een ander oplossen en verloor mezelf daarbij uit het oog.
+Ik wilde iets oplossen voor een ander en vergat daarbij mezelf.
 >>> Ja
 >>> Nee --> OnbewustAutoritair
 
@@ -578,8 +578,8 @@ Ik wilde iets voor een ander oplossen en verloor mezelf daarbij uit het oog.
 WanneerOplossenVoorAnder
 Wanneer merkte je dit?
 >>> Meteen
->>> Erna
->>> Pas nu
+>>> Later
+>>> Nu pas
 
 
 !Question
@@ -594,11 +594,11 @@ Wat voelde je hierbij? Soms voelt dit als: verloren.
 >>> Afkeer
 >>> Onrust
 >>> Verward
->>> Vermoeid
->>> Opgelaten
+>>> Moe
+>>> Ongemakkelijk
 >>> Pijn
->>> Geërgerd
->>> Treurig
+>>> Geïrriteerd
+>>> Verdrietig
 >>> Machteloos
 >>> Gespannen
 >>> Kwaad
@@ -614,12 +614,12 @@ Wat had je op dat moment nodig?
 
 !Question
 OplossenVoorAnderGevoelImpact
-Wat deed dit met jou en met de ander, en waar liep het uiteindelijk op uit? Soms merk je dat pas later.
+Wat deed dit met jou en met de ander? En hoe liep het af? Soms merk je dat pas later.
 
 
 !Question
 OnbewustAutoritair
-Ik had het gevoel dat ik niet gelijkwaardig meedeed, maar werd meegezogen in de mening van de ander.
+Ik had het gevoel dat ik niet als gelijke meedeed. Ik werd meegetrokken in de mening van de ander.
 >>> Ja
 >>> Nee --> NaiefVertrouwen
 
@@ -628,27 +628,27 @@ Ik had het gevoel dat ik niet gelijkwaardig meedeed, maar werd meegezogen in de 
 WanneerOnbewustAutoritair
 Wanneer merkte je dit?
 >>> Meteen
->>> Erna
->>> Pas nu
+>>> Later
+>>> Nu pas
 
 
 !Question
 OnbewustAutoritair-Open
-Wat in het contact voelde onbevredigend of ongelijkwaardig?
+Wat voelde niet goed of niet gelijk in het contact?
 
 
 !Question
 OnbewustAutoritairGevoel
-Wat voelde je hierbij? Soms voelt dit als: onderworpen.
+Wat voelde je hierbij? Soms voelt dit als: de ander is de baas over mij.
 >>> Bang
 >>> Afkeer
 >>> Onrust
 >>> Verward
->>> Vermoeid
->>> Opgelaten
+>>> Moe
+>>> Ongemakkelijk
 >>> Pijn
->>> Geërgerd
->>> Treurig
+>>> Geïrriteerd
+>>> Verdrietig
 >>> Machteloos
 >>> Gespannen
 >>> Kwaad
@@ -664,27 +664,27 @@ Wat had je op dat moment nodig?
 
 !Question
 OnbewustAutoritairGevoelImpact
-Wat deed dit met jou en met de ander, en waar liep het uiteindelijk op uit? Soms merk je dat pas later.
+Wat deed dit met jou en met de ander? En hoe liep het af? Soms merk je dat pas later.
 
 
 !Question
 NaiefVertrouwen
-Ik vertrouwde iemand zomaar, en voelde me daarna kwetsbaar.
+Ik vertrouwde iemand zomaar en voelde me daarna kwetsbaar.
 >>> Ja
->>> Nee --> NietOpIngegaan
+>>> Nee --> IetsTegenMij
 
 
 !Question
 WanneerNaiefVertrouwen
 Wanneer merkte je dit?
 >>> Meteen
->>> Erna
->>> Pas nu
+>>> Later
+>>> Nu pas
 
 
 !Question
 NaiefVertrouwen-Open
-Waarop vertrouwde je, zodat je je kwetsbaar voelde?
+Waarop vertrouwde je, waardoor je je later kwetsbaar voelde?
 
 
 !Question
@@ -694,11 +694,11 @@ Wat voelde je hierbij? Soms voelt dit als: teleurgesteld.
 >>> Afkeer
 >>> Onrust
 >>> Verward
->>> Vermoeid
->>> Opgelaten
+>>> Moe
+>>> Ongemakkelijk
 >>> Pijn
->>> Geërgerd
->>> Treurig
+>>> Geïrriteerd
+>>> Verdrietig
 >>> Machteloos
 >>> Gespannen
 >>> Kwaad
@@ -714,12 +714,50 @@ Wat had je op dat moment nodig?
 
 !Question
 NaiefVertrouwenGevoelImpact
-Wat deed dit met jou en met de ander, en waar liep het uiteindelijk op uit? Soms merk je dat pas later.
+Wat deed dit met jou en met de ander? En hoe liep het af? Soms merk je dat pas later.
+
+
+!Question
+IetsTegenMij
+Ik dacht dat iemand iets tegen mij had.
+>>> Ja
+>>> Nee --> UitDeWeg
+
+
+!Question
+IetsTegenMij-Open
+Wat gebeurde er? Noem liever geen namen.
+
+
+!Question
+IetsTegenMijAndereUitleg
+Zou er ook een andere uitleg kunnen zijn?
+>>> Ja
+>>> Misschien
+>>> Nee
+>>> Weet ik niet
+
+
+!Question
+IetsTegenMijOnvervuldeBehoefte
+Wat had je op dat moment nodig?
+
+
+!Question
+UitDeWeg
+Ik ging mensen uit de weg.
+>>> Ja
+>>> Nee --> NietOpIngegaan
+
+
+!Question
+UitDeWeg-Open
+Waarom ging je ze uit de weg?
 
 
 !Question
 NietOpIngegaan
-Er werd niet ingegaan op wat ik zei.
+Niemand reageerde op wat ik zei.
 >>> Ja
 >>> Nee --> Authenticiteitsconflict
 
@@ -728,27 +766,27 @@ Er werd niet ingegaan op wat ik zei.
 WanneerNietOpIngegaan
 Wanneer merkte je dit?
 >>> Meteen
->>> Erna
->>> Pas nu
+>>> Later
+>>> Nu pas
 
 
 !Question
 NietOpIngegaan-Open
-Wat zei je waar niet op werd ingegaan, en wat voelde als afwijzing?
+Wat zei je waar niemand op reageerde? En wat voelde als afwijzing?
 
 
 !Question
 NietOpIngegaanGevoel
-Wat voelde je hierbij? Soms voelt dit als: verlaten.
+Wat voelde je hierbij? Soms voelt dit als: in de steek gelaten.
 >>> Bang
 >>> Afkeer
 >>> Onrust
 >>> Verward
->>> Vermoeid
->>> Opgelaten
+>>> Moe
+>>> Ongemakkelijk
 >>> Pijn
->>> Geërgerd
->>> Treurig
+>>> Geïrriteerd
+>>> Verdrietig
 >>> Machteloos
 >>> Gespannen
 >>> Kwaad
@@ -764,12 +802,12 @@ Wat had je op dat moment nodig?
 
 !Question
 NietOpIngegaanGevoelImpact
-Wat deed dit met jou en met de ander, en waar liep het uiteindelijk op uit? Soms merk je dat pas later.
+Wat deed dit met jou en met de ander? En hoe liep het af? Soms merk je dat pas later.
 
 
 !Question
 Authenticiteitsconflict
-Wat ik terugkreeg klopte niet met wat ik bedoelde of wist. Er werd iets vergeten, of het werd verdraaid.
+De reactie die ik kreeg, klopte niet met wat ik bedoelde of wist. Er werd iets vergeten of anders verteld.
 >>> Ja
 >>> Nee --> Belangenconflict
 
@@ -778,27 +816,27 @@ Wat ik terugkreeg klopte niet met wat ik bedoelde of wist. Er werd iets vergeten
 WanneerAuthenticiteitsconflict
 Wanneer merkte je dit?
 >>> Meteen
->>> Erna
->>> Pas nu
+>>> Later
+>>> Nu pas
 
 
 !Question
 Authenticiteitsconflict-Open
-Wat klopte niet, werd vergeten of verdraaid?
+Wat klopte niet, werd vergeten of anders verteld?
 
 
 !Question
 AuthenticiteitsconflictGevoel
-Wat voelde je hierbij? Soms voelt dit als: fake.
+Wat voelde je hierbij? Soms voelt dit als: nep.
 >>> Bang
 >>> Afkeer
 >>> Onrust
 >>> Verward
->>> Vermoeid
->>> Opgelaten
+>>> Moe
+>>> Ongemakkelijk
 >>> Pijn
->>> Geërgerd
->>> Treurig
+>>> Geïrriteerd
+>>> Verdrietig
 >>> Machteloos
 >>> Gespannen
 >>> Kwaad
@@ -814,12 +852,12 @@ Wat had je op dat moment nodig?
 
 !Question
 AuthenticiteitsconflictGevoelImpact
-Wat deed dit met jou en met de ander, en waar liep het uiteindelijk op uit? Soms merk je dat pas later.
+Wat deed dit met jou en met de ander? En hoe liep het af? Soms merk je dat pas later.
 
 
 !Question
 Belangenconflict
-Ik zat in tweestrijd over wat belangrijk is in het contact met de ander.
+Ik vond het lastig kiezen wat zwaarder woog in het contact met de ander.
 >>> Ja
 >>> Nee --> AmbivalentieConflictvermijding
 
@@ -828,13 +866,13 @@ Ik zat in tweestrijd over wat belangrijk is in het contact met de ander.
 WanneerBelangenconflict
 Wanneer merkte je dit?
 >>> Meteen
->>> Erna
->>> Pas nu
+>>> Later
+>>> Nu pas
 
 
 !Question
 Belangenconflict-Open
-Welke tegenovergestelde mening of tweestrijd voelde je?
+Welke twee meningen of keuzes stonden tegenover elkaar?
 
 
 !Question
@@ -844,11 +882,11 @@ Wat voelde je hierbij? Soms voelt dit als: bedrogen.
 >>> Afkeer
 >>> Onrust
 >>> Verward
->>> Vermoeid
->>> Opgelaten
+>>> Moe
+>>> Ongemakkelijk
 >>> Pijn
->>> Geërgerd
->>> Treurig
+>>> Geïrriteerd
+>>> Verdrietig
 >>> Machteloos
 >>> Gespannen
 >>> Kwaad
@@ -864,12 +902,12 @@ Wat had je op dat moment nodig?
 
 !Question
 BelangenconflictGevoelImpact
-Wat deed dit met jou en met de ander, en waar liep het uiteindelijk op uit? Soms merk je dat pas later.
+Wat deed dit met jou en met de ander? En hoe liep het af? Soms merk je dat pas later.
 
 
 !Question
 AmbivalentieConflictvermijding
-Ik voelde twijfel of tegenstrijdige gevoelens, maar liep eromheen om ruzie te vermijden.
+Ik twijfelde of had twee gevoelens tegelijk. Ik zei er niets over om ruzie te voorkomen.
 >>> Ja
 >>> Nee --> VredeBlijvenStaan
 
@@ -878,13 +916,13 @@ Ik voelde twijfel of tegenstrijdige gevoelens, maar liep eromheen om ruzie te ve
 WanneerAmbivalentieConflictvermijding
 Wanneer merkte je dit?
 >>> Meteen
->>> Erna
->>> Pas nu
+>>> Later
+>>> Nu pas
 
 
 !Question
 AmbivalentieConflictvermijding-Open
-Waar liep je omheen?
+Waar praatte je niet over?
 
 
 !Question
@@ -894,11 +932,11 @@ Wat voelde je hierbij?
 >>> Afkeer
 >>> Onrust
 >>> Verward
->>> Vermoeid
->>> Opgelaten
+>>> Moe
+>>> Ongemakkelijk
 >>> Pijn
->>> Geërgerd
->>> Treurig
+>>> Geïrriteerd
+>>> Verdrietig
 >>> Machteloos
 >>> Gespannen
 >>> Kwaad
@@ -914,12 +952,12 @@ Wat had je op dat moment nodig?
 
 !Question
 AmbivalentieConflictvermijdingGevoelImpact
-Wat deed dit met jou en met de ander, en waar liep het uiteindelijk op uit? Soms merk je dat pas later.
+Wat deed dit met jou en met de ander? En hoe liep het af? Soms merk je dat pas later.
 
 
 !Question
 VredeBlijvenStaan
-Ik had willen vechten of vluchten, maar bleef uit vrede rustig staan.
+Ik wilde vechten of weggaan, maar bleef rustig staan om de vrede te bewaren.
 >>> Ja
 >>> Nee --> TeWeinigGeremdDelen
 
@@ -928,27 +966,27 @@ Ik had willen vechten of vluchten, maar bleef uit vrede rustig staan.
 WanneerVredeBlijvenStaan
 Wanneer merkte je dit?
 >>> Meteen
->>> Erna
->>> Pas nu
+>>> Later
+>>> Nu pas
 
 
 !Question
 VredeBlijvenStaan-Open
-In welke situatie bleef je uit vrede staan?
+In welke situatie bleef je staan om de vrede te bewaren?
 
 
 !Question
 VredeBlijvenStaanGevoel
-Wat voelde je hierbij? Soms voelt dit als: destructief.
+Wat voelde je hierbij? Soms voelt dit als: ik wil iets kapotmaken.
 >>> Bang
 >>> Afkeer
 >>> Onrust
 >>> Verward
->>> Vermoeid
->>> Opgelaten
+>>> Moe
+>>> Ongemakkelijk
 >>> Pijn
->>> Geërgerd
->>> Treurig
+>>> Geïrriteerd
+>>> Verdrietig
 >>> Machteloos
 >>> Gespannen
 >>> Kwaad
@@ -964,12 +1002,12 @@ Wat had je op dat moment nodig?
 
 !Question
 VredeBlijvenStaanGevoelImpact
-Wat deed dit met jou en met de ander, en waar liep het uiteindelijk op uit? Soms merk je dat pas later.
+Wat deed dit met jou en met de ander? En hoe liep het af? Soms merk je dat pas later.
 
 
 !Question
 TeWeinigGeremdDelen
-Ik deelde dingen zonder rem, meer dan ik eigenlijk wilde.
+Ik kon mezelf niet afremmen en vertelde meer dan ik eigenlijk wilde.
 >>> Ja
 >>> Nee --> TeWeinigGeremdIdeeen
 
@@ -978,27 +1016,27 @@ Ik deelde dingen zonder rem, meer dan ik eigenlijk wilde.
 WanneerTeWeinigGeremdDelen
 Wanneer merkte je dit?
 >>> Meteen
->>> Erna
->>> Pas nu
+>>> Later
+>>> Nu pas
 
 
 !Question
 TeWeinigGeremdDelen-Open
-Wat deelde je zonder rem?
+Wat vertelde je zonder jezelf af te remmen?
 
 
 !Question
 TeWeinigGeremdDelenGevoel
-Wat voelde je hierbij? Soms voelt dit als: wantrouwend.
+Wat voelde je hierbij? Soms voelt dit als: wantrouwig.
 >>> Bang
 >>> Afkeer
 >>> Onrust
 >>> Verward
->>> Vermoeid
->>> Opgelaten
+>>> Moe
+>>> Ongemakkelijk
 >>> Pijn
->>> Geërgerd
->>> Treurig
+>>> Geïrriteerd
+>>> Verdrietig
 >>> Machteloos
 >>> Gespannen
 >>> Kwaad
@@ -1014,12 +1052,12 @@ Wat had je op dat moment nodig?
 
 !Question
 TeWeinigGeremdDelenGevoelImpact
-Wat deed dit met jou en met de ander, en waar liep het uiteindelijk op uit? Soms merk je dat pas later.
+Wat deed dit met jou en met de ander? En hoe liep het af? Soms merk je dat pas later.
 
 
 !Question
 TeWeinigGeremdIdeeen
-Ik ging zonder rem door in mijn ideeën.
+Ik kon niet stoppen met mijn ideeën en ging maar door.
 >>> Ja
 >>> Nee --> OnduidelijkBeeld
 
@@ -1028,13 +1066,13 @@ Ik ging zonder rem door in mijn ideeën.
 WanneerTeWeinigGeremdIdeeen
 Wanneer merkte je dit?
 >>> Meteen
->>> Erna
->>> Pas nu
+>>> Later
+>>> Nu pas
 
 
 !Question
 TeWeinigGeremdIdeeen-Open
-In welke ideeën ging je zonder rem door?
+Met welke ideeën ging je maar door?
 
 
 !Question
@@ -1044,11 +1082,11 @@ Wat voelde je hierbij? Soms voelt dit als: schuldig.
 >>> Afkeer
 >>> Onrust
 >>> Verward
->>> Vermoeid
->>> Opgelaten
+>>> Moe
+>>> Ongemakkelijk
 >>> Pijn
->>> Geërgerd
->>> Treurig
+>>> Geïrriteerd
+>>> Verdrietig
 >>> Machteloos
 >>> Gespannen
 >>> Kwaad
@@ -1064,27 +1102,27 @@ Wat had je op dat moment nodig?
 
 !Question
 TeWeinigGeremdIdeeenGevoelImpact
-Wat deed dit met jou en met de ander, en waar liep het uiteindelijk op uit? Soms merk je dat pas later.
+Wat deed dit met jou en met de ander? En hoe liep het af? Soms merk je dat pas later.
 
 
 !Question
 OnduidelijkBeeld
-Ik denk dat ik door mijn gedrag geen duidelijk beeld van mezelf heb laten zien.
+Ik denk dat anderen door mijn gedrag niet goed konden zien wie ik ben.
 >>> Ja
->>> Nee --> RealistischBeeld
+>>> Nee --> GoedContact
 
 
 !Question
 WanneerOnduidelijkBeeld
 Wanneer merkte je dit?
 >>> Meteen
->>> Erna
->>> Pas nu
+>>> Later
+>>> Nu pas
 
 
 !Question
 OnduidelijkBeeld-Open
-Welk onduidelijk beeld denk je te hebben laten zien?
+Welk beeld van jezelf heb je volgens jou laten zien?
 
 
 !Question
@@ -1094,11 +1132,11 @@ Wat voelde je hierbij? Soms voelt dit als: verward.
 >>> Afkeer
 >>> Onrust
 >>> Verward
->>> Vermoeid
->>> Opgelaten
+>>> Moe
+>>> Ongemakkelijk
 >>> Pijn
->>> Geërgerd
->>> Treurig
+>>> Geïrriteerd
+>>> Verdrietig
 >>> Machteloos
 >>> Gespannen
 >>> Kwaad
@@ -1114,12 +1152,32 @@ Wat had je op dat moment nodig?
 
 !Question
 OnduidelijkBeeldGevoelImpact
-Wat deed dit met jou en met de ander, en waar liep het uiteindelijk op uit? Soms merk je dat pas later.
+Wat deed dit met jou en met de ander? En hoe liep het af? Soms merk je dat pas later.
+
+
+!Question
+GoedContact
+Ik had een contact dat goed voelde.
+>>> Ja
+>>> Nee --> HulpVragen
+
+
+!Question
+GoedContact-Open
+Wat maakte dat het goed voelde?
+
+
+!Question
+HulpVragen
+Ik kon om hulp vragen als ik dat nodig had.
+>>> Ja
+>>> Nee
+>>> Ik had geen hulp nodig
 
 
 !Question
 RealistischBeeld
-Klopt het beeld dat je hier van jezelf en de situatie hebt geschetst met hoe het echt was?
+Je hebt nu verteld over jezelf en de situatie. Klopt dat met hoe het echt was?
 >>> Ja --> Slotreflectie
 >>> Een beetje
 >>> Nee
@@ -1127,17 +1185,17 @@ Klopt het beeld dat je hier van jezelf en de situatie hebt geschetst met hoe het
 
 !Question
 RealistischBeeld-Open
-Wat zie je bij nader inzien anders?
+Wat zie je anders, nu je er nog eens over nadenkt?
 
 
 !Question
 Slotreflectie
-Wil je nog iets kwijt? Bijvoorbeeld over erbij horen, niet gehoord worden, of wat dit je over jezelf vertelt.
+Wil je nog iets vertellen? Bijvoorbeeld over erbij horen, over niet gehoord worden, of over wat je nu over jezelf weet.
 
 
 
 !Instruction
-Bedankt dat je dit hebt ingevuld. Je hoeft er niets mee: je mag het bewaren, erover praten of het laten rusten.
+Bedankt voor het invullen. Je hoeft er niets mee te doen. Je mag het bewaren, erover praten of het laten rusten.
 
 
 ~EINDE
