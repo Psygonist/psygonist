@@ -159,7 +159,7 @@
 
   function resume(d) {
     flow = V.buildFlow(doc, d.ctx);
-    st = { ctx: d.ctx, idx: d.idx, history: d.history, answers: d.answers || {}, startedAt: d.startedAt, committed: false, saved: false, sig: d.sig, restored: true };
+    st = { ctx: d.ctx, idx: d.idx, history: d.history, answers: d.answers || {}, startedAt: d.startedAt, committed: false, saved: false, sig: d.sig, restored: d.restoreNoticeDismissed !== true };
     renderItem();
   }
 
@@ -319,7 +319,7 @@
 
   function saveDraft() {
     if (st.committed) return;
-    S.setDraft({ ctx: st.ctx, idx: st.idx, history: st.history, answers: st.answers, startedAt: st.startedAt, sig: st.sig });
+    S.setDraft({ ctx: st.ctx, idx: st.idx, history: st.history, answers: st.answers, startedAt: st.startedAt, sig: st.sig, restoreNoticeDismissed: st.restored === false });
   }
 
   function setAnswer(q, v) {
@@ -365,7 +365,11 @@
 
   function go(skip) {
     clearTimeout(timer);
-    if (st.restored) st.restored = false;
+    if (st.restored) {
+      st.restored = false;
+      var restoredNotice = root.querySelector('.ci-restored');
+      if (restoredNotice) restoredNotice.remove();
+    }
     var it = flow[st.idx];
     var ans = null;
     if (it.kind === 'question') {
