@@ -33,7 +33,7 @@
       'Je kunt de check-in invullen, maar er wordt niets bewaard nadat je de pagina verlaat.</p>';
     var restored = (st && st.restored && !st.committed) ?
       '<div class="ci-restored"><span>We hebben je eerdere antwoorden hersteld.</span>' +
-      '<button type="button" data-act="restart">Opnieuw beginnen</button></div>' : '';
+      '<button type="button" class="ci-restart" data-act="restart"><span aria-hidden="true">↻</span> Opnieuw beginnen</button></div>' : '';
     var foot = S.available() ?
       '<p class="ci-foot">Je antwoorden worden automatisch bewaard. Je kunt altijd stoppen en later verdergaan.</p>' : '';
     return '<div class="ci-top"><div class="ci-meta"><p class="kicker">' + esc(kicker) + '</p><p class="small muted">' +
@@ -365,6 +365,7 @@
 
   function go(skip) {
     clearTimeout(timer);
+    if (st.restored) st.restored = false;
     var it = flow[st.idx];
     var ans = null;
     if (it.kind === 'question') {
